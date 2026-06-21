@@ -7,8 +7,7 @@ struct TouchTypeOverlayApp: App {
 
     var body: some Scene {
         WindowGroup {
-            Text("TouchType Overlay")
-                .frame(width: 320, height: 160)
+            OverlayRootView()
                 .environmentObject(appState)
         }
         .commands {
