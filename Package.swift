@@ -3,17 +3,22 @@
 import PackageDescription
 
 let package = Package(
-    name: "TypingOverlay",
+    name: "TouchTypeOverlay",
     platforms: [
         .macOS(.v13)
     ],
     products: [
-        .executable(name: "TypingOverlay", targets: ["TypingOverlay"])
+        .executable(name: "TouchTypeOverlay", targets: ["TouchTypeOverlay"])
     ],
     targets: [
         .executableTarget(
-            name: "TypingOverlay",
-            path: "Sources/TypingOverlay"
+            name: "TouchTypeOverlay",
+            path: "Sources/TouchTypeOverlay"
+        ),
+        .testTarget(
+            name: "TouchTypeOverlayTests",
+            dependencies: ["TouchTypeOverlay"],
+            path: "Tests/TouchTypeOverlayTests"
         )
     ]
 )

@@ -1,8 +1,10 @@
-# Typing Overlay
+# TouchType Overlay
 
-A compact macOS menu-bar utility with a transparent, click-through overlay for
-learning touch typing. It listens to global keypresses through a read-only
-`CGEventTap` and highlights the recommended finger for each key in real time.
+A native macOS SwiftUI app for learning touch typing with a compact finger guide.
+
+This repository is currently in Phase 1: project bootstrap. Runtime keyboard
+input, overlay windows, mapping, sounds, and settings are intentionally not
+implemented yet.
 
 ## Build
 
@@ -13,11 +15,11 @@ swift build
 ## Run from source
 
 ```sh
-swift run TypingOverlay
+swift run TouchTypeOverlay
 ```
 
-The first launch needs Accessibility permission so macOS allows the app to
-observe global keypresses:
+Future phases that observe global keypresses will require Accessibility
+permission:
 
 1. Open System Settings.
 2. Go to Privacy & Security > Accessibility.
@@ -27,9 +29,7 @@ observe global keypresses:
 
 ```sh
 scripts/package_app.sh
-open "dist/Typing Overlay.app"
+open "dist/TouchType Overlay.app"
 ```
 
-The bundle is configured as an accessory app, so it shows a menu-bar icon
-without adding a Dock icon. The overlay ignores mouse events and stays near the
-bottom of the screen.
+The bundle script packages the current Swift executable into a macOS app bundle.

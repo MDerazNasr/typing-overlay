@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_NAME="Typing Overlay"
-BUNDLE_ID="dev.local.typing-overlay"
+APP_NAME="TouchType Overlay"
+BUNDLE_ID="dev.local.touchtype-overlay"
 BUILD_CONFIG="${BUILD_CONFIG:-debug}"
-EXECUTABLE=".build/${BUILD_CONFIG}/TypingOverlay"
+EXECUTABLE=".build/${BUILD_CONFIG}/TouchTypeOverlay"
 APP_DIR="dist/${APP_NAME}.app"
 CONTENTS_DIR="${APP_DIR}/Contents"
 MACOS_DIR="${CONTENTS_DIR}/MacOS"
@@ -13,7 +13,7 @@ swift build -c "${BUILD_CONFIG}"
 
 rm -rf "${APP_DIR}"
 mkdir -p "${MACOS_DIR}"
-cp "${EXECUTABLE}" "${MACOS_DIR}/TypingOverlay"
+cp "${EXECUTABLE}" "${MACOS_DIR}/TouchTypeOverlay"
 
 cat > "${CONTENTS_DIR}/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -23,7 +23,7 @@ cat > "${CONTENTS_DIR}/Info.plist" <<PLIST
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleExecutable</key>
-  <string>TypingOverlay</string>
+  <string>TouchTypeOverlay</string>
   <key>CFBundleIdentifier</key>
   <string>${BUNDLE_ID}</string>
   <key>CFBundleInfoDictionaryVersion</key>
@@ -41,7 +41,7 @@ cat > "${CONTENTS_DIR}/Info.plist" <<PLIST
   <key>LSUIElement</key>
   <true/>
   <key>NSHumanReadableCopyright</key>
-  <string>Personal typing practice utility.</string>
+  <string>Personal touch typing practice utility.</string>
 </dict>
 </plist>
 PLIST
