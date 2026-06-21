@@ -9,6 +9,7 @@ Rendered a static compact QWERTY keyboard in SwiftUI using centralized theme val
 - Added the compact layout provider in this phase because the branch did not contain the expected Phase 3 layout prerequisite.
 - The app window now hosts `OverlayRootView` so the static visualizer can be inspected before floating overlay work begins.
 - Key colors are resolved through `FingerColorPalette` so key views do not hardcode finger color decisions.
+- Expanded the compact layout to a full keyboard style diagram after visual review of the reference image.
 
 ## Test Result
 

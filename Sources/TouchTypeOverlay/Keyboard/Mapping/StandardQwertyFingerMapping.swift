@@ -30,8 +30,8 @@ struct StandardQwertyFingerMapping: FingerMappingProviding {
         add(["6", "7", "Y", "U", "H", "J", "N", "M"], to: .rightIndex, in: &result)
         add(["8", "I", "K", ","], to: .rightMiddle, in: &result)
         add(["9", "O", "L", "."], to: .rightRing, in: &result)
-        add(["0", "-", "=", "P", "[", "]", ";", "'", "/", "\\", "RightShift", "Return", "Delete"], to: .rightPinky, in: &result)
-        add(["Space"], to: .thumb, in: &result)
+        add(["0", "-", "=", "P", "[", "]", ";", "'", "/", "\\", "RightShift", "RightControl", "Return", "Delete"], to: .rightPinky, in: &result)
+        add(["LeftAlt", "Space", "RightAlt"], to: .thumb, in: &result)
 
         return result
     }

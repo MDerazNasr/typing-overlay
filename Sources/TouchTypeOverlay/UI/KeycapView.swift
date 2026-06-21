@@ -22,7 +22,8 @@ struct KeycapView: View {
         Text(key.displayText)
             .font(.system(size: theme.labelFontSize, weight: .semibold, design: .rounded))
             .foregroundStyle(.white)
-            .lineLimit(1)
+            .multilineTextAlignment(.center)
+            .lineLimit(2)
             .minimumScaleFactor(0.7)
             .frame(width: theme.keyBaseWidth * key.width, height: theme.keyHeight)
             .background(
