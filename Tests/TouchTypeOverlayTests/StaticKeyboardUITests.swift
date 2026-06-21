@@ -37,10 +37,10 @@ final class StaticKeyboardUITests: XCTestCase {
     func testCompactLayoutRowsMatchMVP() {
         let rows = QwertyCompactLayout().rows.map { $0.keys.map(\.displayText) }
 
-        XCTAssertEqual(rows[0], ["`\n~", "1\n!", "2\n@", "3\n#", "4\n$", "5\n%", "6\n^", "7\n&", "8\n*", "9\n(", "0\n)", "-\n_", "=\n+", "Delete"])
-        XCTAssertEqual(rows[1], ["Tab", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[\n{", "]\n}", "\\\n|"])
-        XCTAssertEqual(rows[2], ["Caps", "A", "S", "D", "F", "G", "H", "J", "K", "L", ";\n:", "'\n\"", "Enter"])
-        XCTAssertEqual(rows[3], ["Shift", "Z", "X", "C", "V", "B", "N", "M", ",\n<", ".\n>", "/\n?", "Shift"])
-        XCTAssertEqual(rows[4], ["Ctrl", "Alt", "Space", "Alt", "Ctrl"])
+        XCTAssertEqual(rows[0], ["~", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "+", "Backspace"])
+        XCTAssertEqual(rows[1], ["Tab", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "{", "}", "|"])
+        XCTAssertEqual(rows[2], ["Caps", "A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'", "Enter"])
+        XCTAssertEqual(rows[3], ["Shift", "Z", "X", "C", "V", "B", "N", "M", ",", ".", "/", "Shift"])
+        XCTAssertEqual(rows[4], ["Ctrl", "Cmd", "Alt", "Spacebar", "Alt", "Cmd", "Menu", "Ctrl"])
     }
 }

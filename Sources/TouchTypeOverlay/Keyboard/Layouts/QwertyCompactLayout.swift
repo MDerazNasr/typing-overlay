@@ -1,20 +1,20 @@
 struct QwertyCompactLayout: KeyboardLayoutProviding {
     let rows: [KeyboardRow] = [
         KeyboardRow(id: 0, keys: [
-            KeyboardKey("`", displayText: "`\n~"),
-            KeyboardKey("1", displayText: "1\n!"),
-            KeyboardKey("2", displayText: "2\n@"),
-            KeyboardKey("3", displayText: "3\n#"),
-            KeyboardKey("4", displayText: "4\n$"),
-            KeyboardKey("5", displayText: "5\n%"),
-            KeyboardKey("6", displayText: "6\n^"),
-            KeyboardKey("7", displayText: "7\n&"),
-            KeyboardKey("8", displayText: "8\n*"),
-            KeyboardKey("9", displayText: "9\n("),
-            KeyboardKey("0", displayText: "0\n)"),
-            KeyboardKey("-", displayText: "-\n_"),
-            KeyboardKey("=", displayText: "=\n+"),
-            KeyboardKey("Delete", width: 1.45)
+            KeyboardKey("`", displayText: "~"),
+            KeyboardKey("1"),
+            KeyboardKey("2"),
+            KeyboardKey("3"),
+            KeyboardKey("4"),
+            KeyboardKey("5"),
+            KeyboardKey("6"),
+            KeyboardKey("7"),
+            KeyboardKey("8"),
+            KeyboardKey("9"),
+            KeyboardKey("0"),
+            KeyboardKey("-"),
+            KeyboardKey("=", displayText: "+"),
+            KeyboardKey("Delete", displayText: "Backspace", width: 2.05)
         ]),
         KeyboardRow(id: 1, keys: [
             KeyboardKey("Tab", width: 1.35),
@@ -28,9 +28,9 @@ struct QwertyCompactLayout: KeyboardLayoutProviding {
             KeyboardKey("I"),
             KeyboardKey("O"),
             KeyboardKey("P"),
-            KeyboardKey("[", displayText: "[\n{"),
-            KeyboardKey("]", displayText: "]\n}"),
-            KeyboardKey("\\", displayText: "\\\n|")
+            KeyboardKey("[", displayText: "{"),
+            KeyboardKey("]", displayText: "}"),
+            KeyboardKey("\\", displayText: "|", width: 1.35)
         ]),
         KeyboardRow(id: 2, keys: [
             KeyboardKey("CapsLock", displayText: "Caps", width: 1.55),
@@ -43,8 +43,8 @@ struct QwertyCompactLayout: KeyboardLayoutProviding {
             KeyboardKey("J"),
             KeyboardKey("K"),
             KeyboardKey("L"),
-            KeyboardKey(";", displayText: ";\n:"),
-            KeyboardKey("'", displayText: "'\n\""),
+            KeyboardKey(";"),
+            KeyboardKey("'"),
             KeyboardKey("Return", displayText: "Enter", width: 1.65)
         ]),
         KeyboardRow(id: 3, keys: [
@@ -56,16 +56,19 @@ struct QwertyCompactLayout: KeyboardLayoutProviding {
             KeyboardKey("B"),
             KeyboardKey("N"),
             KeyboardKey("M"),
-            KeyboardKey(",", displayText: ",\n<"),
-            KeyboardKey(".", displayText: ".\n>"),
-            KeyboardKey("/", displayText: "/\n?"),
+            KeyboardKey(","),
+            KeyboardKey("."),
+            KeyboardKey("/"),
             KeyboardKey("RightShift", displayText: "Shift", width: 1.9)
         ]),
         KeyboardRow(id: 4, keys: [
             KeyboardKey("LeftControl", displayText: "Ctrl", width: 1.25),
+            KeyboardKey("LeftCommand", displayText: "Cmd", width: 1.25),
             KeyboardKey("LeftAlt", displayText: "Alt", width: 1.25),
-            KeyboardKey("Space", width: 7.6),
+            KeyboardKey("Space", displayText: "Spacebar", width: 6.1),
             KeyboardKey("RightAlt", displayText: "Alt", width: 1.25),
+            KeyboardKey("RightCommand", displayText: "Cmd", width: 1.25),
+            KeyboardKey("Menu", width: 1.25),
             KeyboardKey("RightControl", displayText: "Ctrl", width: 1.25)
         ])
     ]

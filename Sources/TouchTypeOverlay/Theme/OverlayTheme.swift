@@ -3,7 +3,7 @@ import SwiftUI
 struct OverlayTheme {
     static let `default` = OverlayTheme()
 
-    let overlayWidth: CGFloat = 680
+    let overlayWidth: CGFloat = 720
     let overlayPadding: CGFloat = 12
     let keyHeight: CGFloat = 34
     let keyBaseWidth: CGFloat = 36
