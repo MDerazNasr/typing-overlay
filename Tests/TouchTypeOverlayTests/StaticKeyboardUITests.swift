@@ -8,7 +8,6 @@ final class StaticKeyboardUITests: XCTestCase {
         XCTAssertGreaterThan(theme.overlayWidth, 0)
         XCTAssertGreaterThan(theme.overlayPadding, 0)
         XCTAssertGreaterThan(theme.keyHeight, 0)
-        XCTAssertGreaterThan(theme.keyBaseWidth, 0)
         XCTAssertGreaterThan(theme.keySpacing, 0)
         XCTAssertGreaterThan(theme.rowSpacing, 0)
         XCTAssertGreaterThan(theme.keyCornerRadius, 0)
@@ -17,6 +16,7 @@ final class StaticKeyboardUITests: XCTestCase {
         XCTAssertLessThanOrEqual(theme.keyOpacity, 1)
         XCTAssertGreaterThan(theme.overlayOpacity, 0)
         XCTAssertLessThanOrEqual(theme.overlayOpacity, 1)
+        XCTAssertFalse(theme.keyFontName.isEmpty)
     }
 
     func testEveryVisibleKeyHasFingerAssignment() {
@@ -42,5 +42,11 @@ final class StaticKeyboardUITests: XCTestCase {
         XCTAssertEqual(rows[2], ["Caps", "A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'", "Enter"])
         XCTAssertEqual(rows[3], ["Shift", "Z", "X", "C", "V", "B", "N", "M", ",", ".", "/", "Shift"])
         XCTAssertEqual(rows[4], ["Ctrl", "Cmd", "Alt", "Spacebar", "Alt", "Cmd", "Menu", "Ctrl"])
+    }
+
+    func testCompactLayoutRowsUseUniformWidthUnits() {
+        let rowWidths = QwertyCompactLayout().rows.map(\.totalKeyWidth)
+
+        XCTAssertEqual(rowWidths, [15, 15, 15, 15, 15])
     }
 }

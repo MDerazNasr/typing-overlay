@@ -6,15 +6,22 @@ struct KeyboardRowView: View {
     let theme: OverlayTheme
 
     var body: some View {
-        HStack(spacing: theme.keySpacing) {
-            ForEach(row.keys) { key in
-                KeycapView(
-                    key: key,
-                    assignment: mapping.assignment(for: key.identity),
-                    theme: theme
-                )
+        GeometryReader { proxy in
+            let availableWidth = proxy.size.width - theme.keySpacing * CGFloat(max(row.keys.count - 1, 0))
+            let unitWidth = availableWidth / row.totalKeyWidth
+
+            HStack(spacing: theme.keySpacing) {
+                ForEach(row.keys) { key in
+                    KeycapView(
+                        key: key,
+                        assignment: mapping.assignment(for: key.identity),
+                        theme: theme,
+                        width: unitWidth * key.width
+                    )
+                }
             }
         }
+        .frame(height: theme.keyHeight)
     }
 }
 

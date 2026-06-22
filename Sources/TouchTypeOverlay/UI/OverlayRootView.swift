@@ -30,7 +30,7 @@ struct OverlayRootView: View {
 struct OverlayRootView_Previews: PreviewProvider {
     static var previews: some View {
         OverlayRootView()
-            .frame(width: 760, height: 260)
+            .frame(width: 680, height: 220)
             .background(Color(nsColor: .windowBackgroundColor))
     }
 }

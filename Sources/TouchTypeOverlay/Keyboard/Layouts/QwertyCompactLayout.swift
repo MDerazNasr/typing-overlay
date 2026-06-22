@@ -14,10 +14,10 @@ struct QwertyCompactLayout: KeyboardLayoutProviding {
             KeyboardKey("0"),
             KeyboardKey("-"),
             KeyboardKey("=", displayText: "+"),
-            KeyboardKey("Delete", displayText: "Backspace", width: 2.05)
+            KeyboardKey("Delete", displayText: "Backspace", width: 2.0)
         ]),
         KeyboardRow(id: 1, keys: [
-            KeyboardKey("Tab", width: 1.35),
+            KeyboardKey("Tab", width: 1.5),
             KeyboardKey("Q"),
             KeyboardKey("W"),
             KeyboardKey("E"),
@@ -30,10 +30,10 @@ struct QwertyCompactLayout: KeyboardLayoutProviding {
             KeyboardKey("P"),
             KeyboardKey("[", displayText: "{"),
             KeyboardKey("]", displayText: "}"),
-            KeyboardKey("\\", displayText: "|", width: 1.35)
+            KeyboardKey("\\", displayText: "|", width: 1.5)
         ]),
         KeyboardRow(id: 2, keys: [
-            KeyboardKey("CapsLock", displayText: "Caps", width: 1.55),
+            KeyboardKey("CapsLock", displayText: "Caps", width: 1.75),
             KeyboardKey("A"),
             KeyboardKey("S"),
             KeyboardKey("D"),
@@ -45,10 +45,10 @@ struct QwertyCompactLayout: KeyboardLayoutProviding {
             KeyboardKey("L"),
             KeyboardKey(";"),
             KeyboardKey("'"),
-            KeyboardKey("Return", displayText: "Enter", width: 1.65)
+            KeyboardKey("Return", displayText: "Enter", width: 2.25)
         ]),
         KeyboardRow(id: 3, keys: [
-            KeyboardKey("LeftShift", displayText: "Shift", width: 1.9),
+            KeyboardKey("LeftShift", displayText: "Shift", width: 2.25),
             KeyboardKey("Z"),
             KeyboardKey("X"),
             KeyboardKey("C"),
@@ -59,13 +59,13 @@ struct QwertyCompactLayout: KeyboardLayoutProviding {
             KeyboardKey(","),
             KeyboardKey("."),
             KeyboardKey("/"),
-            KeyboardKey("RightShift", displayText: "Shift", width: 1.9)
+            KeyboardKey("RightShift", displayText: "Shift", width: 2.75)
         ]),
         KeyboardRow(id: 4, keys: [
             KeyboardKey("LeftControl", displayText: "Ctrl", width: 1.25),
             KeyboardKey("LeftCommand", displayText: "Cmd", width: 1.25),
             KeyboardKey("LeftAlt", displayText: "Alt", width: 1.25),
-            KeyboardKey("Space", displayText: "Spacebar", width: 6.1),
+            KeyboardKey("Space", displayText: "Spacebar", width: 6.25),
             KeyboardKey("RightAlt", displayText: "Alt", width: 1.25),
             KeyboardKey("RightCommand", displayText: "Cmd", width: 1.25),
             KeyboardKey("Menu", width: 1.25),
