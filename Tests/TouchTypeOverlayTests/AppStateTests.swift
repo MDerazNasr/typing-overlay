@@ -57,4 +57,20 @@ final class AppStateTests: XCTestCase {
         XCTAssertNil(appState.lastDisplayText)
         XCTAssertFalse(appState.isTypingActive)
     }
+
+    func testSimulatedPreviewKeysMatchExpectedLabels() {
+        let appState = AppState()
+
+        appState.setActiveKey(KeyIdentity("T"))
+        XCTAssertEqual(appState.lastDisplayText, "T")
+        XCTAssertEqual(appState.activeFinger, .leftIndex)
+
+        appState.setActiveKey(KeyIdentity("K"))
+        XCTAssertEqual(appState.lastDisplayText, "K")
+        XCTAssertEqual(appState.activeFinger, .rightMiddle)
+
+        appState.setActiveKey(KeyIdentity("Space"), displayText: "Space")
+        XCTAssertEqual(appState.lastDisplayText, "Space")
+        XCTAssertEqual(appState.activeFinger, .thumb)
+    }
 }
