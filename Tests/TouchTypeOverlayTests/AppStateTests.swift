@@ -1,0 +1,60 @@
+import XCTest
+@testable import TouchTypeOverlay
+
+@MainActor
+final class AppStateTests: XCTestCase {
+    func testSetActiveKeyUpdatesFinger() {
+        let appState = AppState()
+
+        appState.setActiveKey(KeyIdentity("T"))
+
+        XCTAssertEqual(appState.activeKey, KeyIdentity("T"))
+        XCTAssertEqual(appState.activeFinger, .leftIndex)
+        XCTAssertEqual(appState.activeAssignment, FingerAssignment(key: KeyIdentity("T"), finger: .leftIndex))
+        XCTAssertEqual(appState.lastDisplayText, "T")
+        XCTAssertTrue(appState.isTypingActive)
+    }
+
+    func testUnknownKeyDoesNotCrash() {
+        let appState = AppState()
+
+        appState.setActiveKey(KeyIdentity("T"))
+        appState.setActiveKey(KeyIdentity("F13"))
+
+        XCTAssertEqual(appState.activeKey, KeyIdentity("F13"))
+        XCTAssertNil(appState.activeFinger)
+        XCTAssertNil(appState.activeAssignment)
+        XCTAssertEqual(appState.lastDisplayText, "F13")
+        XCTAssertFalse(appState.isTypingActive)
+    }
+
+    func testDisplayTextForLetter() {
+        let appState = AppState()
+
+        appState.setActiveKey(KeyIdentity("K"))
+
+        XCTAssertEqual(appState.lastDisplayText, "K")
+    }
+
+    func testDisplayTextForSpace() {
+        let appState = AppState()
+
+        appState.setActiveKey(KeyIdentity("Space"), displayText: "Space")
+
+        XCTAssertEqual(appState.lastDisplayText, "Space")
+        XCTAssertEqual(appState.activeFinger, .thumb)
+    }
+
+    func testClearActiveKey() {
+        let appState = AppState()
+
+        appState.setActiveKey(KeyIdentity("K"))
+        appState.clearActiveKey()
+
+        XCTAssertNil(appState.activeKey)
+        XCTAssertNil(appState.activeFinger)
+        XCTAssertNil(appState.activeAssignment)
+        XCTAssertNil(appState.lastDisplayText)
+        XCTAssertFalse(appState.isTypingActive)
+    }
+}
