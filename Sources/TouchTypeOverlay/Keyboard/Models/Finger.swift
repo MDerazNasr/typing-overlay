@@ -22,4 +22,29 @@ enum Finger: Equatable, Hashable, CaseIterable {
             return .unknown
         }
     }
+
+    var displayName: String {
+        switch self {
+        case .leftPinky:
+            return "Left Pinky"
+        case .leftRing:
+            return "Left Ring"
+        case .leftMiddle:
+            return "Left Middle"
+        case .leftIndex:
+            return "Left Index"
+        case .rightIndex:
+            return "Right Index"
+        case .rightMiddle:
+            return "Right Middle"
+        case .rightRing:
+            return "Right Ring"
+        case .rightPinky:
+            return "Right Pinky"
+        case .thumb:
+            return "Thumb"
+        case .unknown:
+            return "Unknown"
+        }
+    }
 }

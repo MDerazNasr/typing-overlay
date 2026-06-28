@@ -19,34 +19,49 @@ struct OverlayRootView: View {
     }
 
     var body: some View {
-        KeyboardVisualizerView(
-            layout: layout,
-            mapping: mapping,
-            theme: theme,
-            activeKey: appState.activeKey,
-            activeFinger: appState.activeFinger
-        )
-            .padding(theme.overlayPadding)
-            .frame(width: theme.overlayWidth)
-            .background(
-                RoundedRectangle(cornerRadius: theme.overlayCornerRadius, style: .continuous)
-                    .fill(.black.opacity(theme.overlayOpacity))
+        VStack(spacing: theme.rowSpacing + 6) {
+            FingerLabelView(
+                displayText: appState.lastDisplayText,
+                assignment: appState.activeAssignment,
+                theme: theme
             )
-            .padding()
+
+            KeyboardVisualizerView(
+                layout: layout,
+                mapping: mapping,
+                theme: theme,
+                activeKey: appState.activeKey,
+                activeFinger: appState.activeFinger
+            )
+        }
+        .padding(theme.overlayPadding)
+        .frame(width: theme.overlayWidth)
+        .background(
+            RoundedRectangle(cornerRadius: theme.overlayCornerRadius, style: .continuous)
+                .fill(.black.opacity(theme.overlayOpacity))
+        )
+        .padding()
     }
 }
 
 struct OverlayRootView_Previews: PreviewProvider {
     static var previews: some View {
-        OverlayRootView(appState: previewState("T"))
-            .frame(width: 680, height: 220)
-            .background(Color(nsColor: .windowBackgroundColor))
+        Group {
+            OverlayRootView(appState: previewState("T"))
+                .previewDisplayName("T -> Left Index")
+            OverlayRootView(appState: previewState("K"))
+                .previewDisplayName("K -> Right Middle")
+            OverlayRootView(appState: previewState("Space", displayText: "Space"))
+                .previewDisplayName("Space -> Thumb")
+        }
+        .frame(width: 680, height: 240)
+        .background(Color(nsColor: .windowBackgroundColor))
     }
 
     @MainActor
-    private static func previewState(_ key: String) -> AppState {
+    private static func previewState(_ key: String, displayText: String? = nil) -> AppState {
         let state = AppState()
-        state.setActiveKey(KeyIdentity(key))
+        state.setActiveKey(KeyIdentity(key), displayText: displayText)
         return state
     }
 }
