@@ -73,4 +73,18 @@ final class AppStateTests: XCTestCase {
         XCTAssertEqual(appState.lastDisplayText, "Space")
         XCTAssertEqual(appState.activeFinger, .thumb)
     }
+
+    func testEveryVisibleSimulationKeyUpdatesFinger() {
+        let appState = AppState()
+        let keys = QwertyCompactLayout().rows.flatMap(\.keys)
+
+        for key in keys {
+            appState.setActiveKey(key.identity, displayText: key.displayText)
+
+            XCTAssertEqual(appState.activeKey, key.identity)
+            XCTAssertEqual(appState.lastDisplayText, key.displayText)
+            XCTAssertNotNil(appState.activeFinger, "\(key.displayText) should map to a finger")
+            XCTAssertTrue(appState.isTypingActive)
+        }
+    }
 }

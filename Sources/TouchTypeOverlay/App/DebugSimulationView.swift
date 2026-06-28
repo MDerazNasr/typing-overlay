@@ -2,27 +2,28 @@ import SwiftUI
 
 struct DebugSimulationView: View {
     @ObservedObject var appState: AppState
+    private let layout = QwertyCompactLayout()
 
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 8) {
             OverlayRootView(appState: appState)
 
-            HStack(spacing: 8) {
-                Button("T") {
-                    appState.setActiveKey(KeyIdentity("T"))
+            VStack(spacing: 4) {
+                ForEach(layout.rows) { row in
+                    HStack(spacing: 4) {
+                        ForEach(row.keys) { key in
+                            Button(key.displayText) {
+                                appState.setActiveKey(key.identity, displayText: key.displayText)
+                            }
+                            .frame(minWidth: 28 * key.width)
+                        }
+                    }
                 }
+            }
+            .buttonStyle(.bordered)
 
-                Button("K") {
-                    appState.setActiveKey(KeyIdentity("K"))
-                }
-
-                Button("Space") {
-                    appState.setActiveKey(KeyIdentity("Space"), displayText: "Space")
-                }
-
-                Button("Clear") {
-                    appState.clearActiveKey()
-                }
+            Button("Clear") {
+                appState.clearActiveKey()
             }
             .buttonStyle(.bordered)
         }
