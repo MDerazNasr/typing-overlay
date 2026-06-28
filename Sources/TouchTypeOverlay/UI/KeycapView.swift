@@ -6,19 +6,25 @@ struct KeycapView: View {
     let theme: OverlayTheme
     let palette: FingerColorPalette
     let width: CGFloat
+    let isActive: Bool
+    let isInActiveFingerZone: Bool
 
     init(
         key: KeyboardKey,
         assignment: FingerAssignment,
         theme: OverlayTheme = .default,
         palette: FingerColorPalette = .standard,
-        width: CGFloat? = nil
+        width: CGFloat? = nil,
+        isActive: Bool = false,
+        isInActiveFingerZone: Bool = false
     ) {
         self.key = key
         self.assignment = assignment
         self.theme = theme
         self.palette = palette
         self.width = width ?? 34 * key.width
+        self.isActive = isActive
+        self.isInActiveFingerZone = isInActiveFingerZone
     }
 
     var body: some View {
@@ -31,12 +37,26 @@ struct KeycapView: View {
             .frame(width: width, height: theme.keyHeight)
             .background(
                 RoundedRectangle(cornerRadius: theme.keyCornerRadius, style: .continuous)
-                    .fill(palette.color(for: assignment.finger).opacity(theme.keyOpacity))
+                    .fill(palette.color(for: assignment.finger).opacity(keyOpacity))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: theme.keyCornerRadius, style: .continuous)
-                    .stroke(.white.opacity(0.18), lineWidth: 1)
+                    .stroke(.white.opacity(isActive ? 0.88 : 0.18), lineWidth: isActive ? 2 : 1)
             )
+            .scaleEffect(isActive ? theme.activeKeyScale : 1)
+            .shadow(color: .black.opacity(isActive ? 0.35 : 0), radius: 6, y: 2)
+    }
+
+    private var keyOpacity: Double {
+        if isActive {
+            return theme.activeKeyOpacity
+        }
+
+        if isInActiveFingerZone {
+            return theme.fingerZoneOpacity
+        }
+
+        return theme.keyOpacity
     }
 }
 

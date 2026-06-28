@@ -12,6 +12,9 @@ struct OverlayTheme {
     let keyCornerRadius: CGFloat = 4
     let overlayCornerRadius: CGFloat = 8
     let keyOpacity: Double = 0.84
+    let activeKeyOpacity: Double = 1.0
+    let fingerZoneOpacity: Double = 0.93
     let overlayOpacity: Double = 0.74
     let labelFontSize: CGFloat = 11
+    let activeKeyScale: CGFloat = 1.05
 }

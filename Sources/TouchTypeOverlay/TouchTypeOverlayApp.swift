@@ -7,7 +7,7 @@ struct TouchTypeOverlayApp: App {
 
     var body: some Scene {
         WindowGroup {
-            OverlayRootView()
+            OverlayRootView(appState: appState)
                 .environmentObject(appState)
         }
         .commands {

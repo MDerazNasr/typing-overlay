@@ -4,6 +4,8 @@ struct KeyboardRowView: View {
     let row: KeyboardRow
     let mapping: any FingerMappingProviding
     let theme: OverlayTheme
+    let activeKey: KeyIdentity?
+    let activeFinger: Finger?
 
     var body: some View {
         GeometryReader { proxy in
@@ -12,11 +14,15 @@ struct KeyboardRowView: View {
 
             HStack(spacing: theme.keySpacing) {
                 ForEach(row.keys) { key in
+                    let assignment = mapping.assignment(for: key.identity)
+
                     KeycapView(
                         key: key,
-                        assignment: mapping.assignment(for: key.identity),
+                        assignment: assignment,
                         theme: theme,
-                        width: unitWidth * key.width
+                        width: unitWidth * key.width,
+                        isActive: activeKey == key.identity,
+                        isInActiveFingerZone: activeFinger == assignment.finger
                     )
                 }
             }
@@ -30,7 +36,9 @@ struct KeyboardRowView_Previews: PreviewProvider {
         KeyboardRowView(
             row: QwertyCompactLayout().rows[1],
             mapping: StandardQwertyFingerMapping(),
-            theme: .default
+            theme: .default,
+            activeKey: KeyIdentity("T"),
+            activeFinger: .leftIndex
         )
         .padding()
     }
