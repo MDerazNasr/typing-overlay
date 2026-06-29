@@ -34,12 +34,14 @@ struct KeycapView: View {
         Button {
             onSelect?(key)
         } label: {
-            Text(key.displayText)
-                .font(.custom(theme.keyFontName, size: theme.labelFontSize).weight(.semibold))
-                .foregroundStyle(.white)
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .minimumScaleFactor(0.7)
+            // Labels are hidden temporarily to evaluate whether finger color alone can teach key ownership.
+            // Text(key.displayText)
+            //     .font(.custom(theme.keyFontName, size: theme.labelFontSize).weight(.semibold))
+            //     .foregroundStyle(.white)
+            //     .multilineTextAlignment(.center)
+            //     .lineLimit(2)
+            //     .minimumScaleFactor(0.7)
+            Color.clear
                 .frame(width: width, height: theme.keyHeight)
                 .background(
                     RoundedRectangle(cornerRadius: theme.keyCornerRadius, style: .continuous)
@@ -47,10 +49,10 @@ struct KeycapView: View {
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: theme.keyCornerRadius, style: .continuous)
-                        .stroke(.white.opacity(isActive ? 0.88 : 0.18), lineWidth: isActive ? 2 : 1)
+                        .stroke(.white.opacity(isActive ? 1.0 : 0.46), lineWidth: isActive ? 2 : 1)
                 )
                 .scaleEffect(isActive ? theme.activeKeyScale : 1)
-                .shadow(color: .black.opacity(isActive ? 0.35 : 0), radius: 6, y: 2)
+                .shadow(color: .black.opacity(isActive ? 0.48 : 0.16), radius: isActive ? 6 : 2, y: 1)
         }
         .buttonStyle(.plain)
         .disabled(onSelect == nil)

@@ -11,9 +11,9 @@ struct OverlayTheme {
     let rowSpacing: CGFloat = 1
     let keyCornerRadius: CGFloat = 2
     let overlayCornerRadius: CGFloat = 6
-    let keyOpacity: Double = 0.84
+    let keyOpacity: Double = 1.0
     let activeKeyOpacity: Double = 1.0
-    let fingerZoneOpacity: Double = 0.93
+    let fingerZoneOpacity: Double = 1.0
     let overlayOpacity: Double = 1.0
     let inactiveOverlayOpacity: Double = 0.0
     let fadeInDuration: Double = 0.14
