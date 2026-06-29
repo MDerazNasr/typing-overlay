@@ -1,16 +1,18 @@
 import CoreGraphics
 
 struct OverlayPositioning {
-    let bottomMargin: CGFloat
+    let topMargin: CGFloat
+    let trailingMargin: CGFloat
 
-    init(bottomMargin: CGFloat = 28) {
-        self.bottomMargin = bottomMargin
+    init(topMargin: CGFloat = 24, trailingMargin: CGFloat = 24) {
+        self.topMargin = topMargin
+        self.trailingMargin = trailingMargin
     }
 
-    func bottomCenteredFrame(screenFrame: CGRect, windowSize: CGSize) -> CGRect {
+    func topTrailingFrame(screenFrame: CGRect, windowSize: CGSize) -> CGRect {
         CGRect(
-            x: screenFrame.midX - windowSize.width / 2,
-            y: screenFrame.minY + bottomMargin,
+            x: screenFrame.maxX - trailingMargin - windowSize.width,
+            y: screenFrame.maxY - topMargin - windowSize.height,
             width: windowSize.width,
             height: windowSize.height
         )

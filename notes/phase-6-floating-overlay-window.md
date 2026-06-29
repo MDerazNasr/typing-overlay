@@ -2,12 +2,12 @@
 
 ## Scope
 
-Moved the visualizer from a normal SwiftUI app window into a transparent, borderless, click-through, non-activating AppKit overlay panel positioned bottom center.
+Moved the visualizer from a normal SwiftUI app window into a transparent, borderless, click-through, non-activating AppKit overlay panel positioned top right.
 
 ## Decisions
 
 - `OverlayPanel` owns window behavior so SwiftUI views do not know about AppKit panel details.
-- `OverlayPositioning` is a pure helper so bottom-center placement can be unit tested without opening a window.
+- `OverlayPositioning` is a pure helper so top-right placement can be unit tested without opening a window.
 - `AppDelegate` owns overlay lifecycle because app startup is an application coordination concern.
 
 ## Test Result
