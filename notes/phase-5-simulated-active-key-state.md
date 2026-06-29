@@ -9,7 +9,7 @@ Added main-thread app state for simulated active keys and made the static visual
 - `AppState` owns active key, active finger, active assignment, display text, and typing active state so SwiftUI does not duplicate state decisions.
 - Unknown keys clear finger and assignment state instead of preserving stale highlights.
 - `KeyboardRowView` receives active state as values and renders highlights without owning input or mapping state.
-- `DebugSimulationView` injects every visible layout key in the normal app window so Phase 5 behavior is visible before real input exists.
+- `DebugSimulationView` lets the rendered visualizer keycaps inject simulated keys so Phase 5 behavior is visible before real input exists.
 
 ## Test Result
 

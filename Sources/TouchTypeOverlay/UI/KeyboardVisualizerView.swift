@@ -6,6 +6,7 @@ struct KeyboardVisualizerView: View {
     let theme: OverlayTheme
     let activeKey: KeyIdentity?
     let activeFinger: Finger?
+    let onKeySelected: ((KeyboardKey) -> Void)?
 
     var body: some View {
         VStack(spacing: theme.rowSpacing) {
@@ -15,7 +16,8 @@ struct KeyboardVisualizerView: View {
                     mapping: mapping,
                     theme: theme,
                     activeKey: activeKey,
-                    activeFinger: activeFinger
+                    activeFinger: activeFinger,
+                    onKeySelected: onKeySelected
                 )
             }
         }
@@ -29,7 +31,8 @@ struct KeyboardVisualizerView_Previews: PreviewProvider {
             mapping: StandardQwertyFingerMapping(),
             theme: .default,
             activeKey: KeyIdentity("K"),
-            activeFinger: .rightMiddle
+            activeFinger: .rightMiddle,
+            onKeySelected: nil
         )
         .padding()
     }

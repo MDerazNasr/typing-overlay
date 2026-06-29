@@ -8,6 +8,7 @@ struct KeycapView: View {
     let width: CGFloat
     let isActive: Bool
     let isInActiveFingerZone: Bool
+    let onSelect: ((KeyboardKey) -> Void)?
 
     init(
         key: KeyboardKey,
@@ -16,7 +17,8 @@ struct KeycapView: View {
         palette: FingerColorPalette = .standard,
         width: CGFloat? = nil,
         isActive: Bool = false,
-        isInActiveFingerZone: Bool = false
+        isInActiveFingerZone: Bool = false,
+        onSelect: ((KeyboardKey) -> Void)? = nil
     ) {
         self.key = key
         self.assignment = assignment
@@ -25,26 +27,33 @@ struct KeycapView: View {
         self.width = width ?? 34 * key.width
         self.isActive = isActive
         self.isInActiveFingerZone = isInActiveFingerZone
+        self.onSelect = onSelect
     }
 
     var body: some View {
-        Text(key.displayText)
-            .font(.custom(theme.keyFontName, size: theme.labelFontSize).weight(.semibold))
-            .foregroundStyle(.white)
-            .multilineTextAlignment(.center)
-            .lineLimit(2)
-            .minimumScaleFactor(0.7)
-            .frame(width: width, height: theme.keyHeight)
-            .background(
-                RoundedRectangle(cornerRadius: theme.keyCornerRadius, style: .continuous)
-                    .fill(palette.color(for: assignment.finger).opacity(keyOpacity))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: theme.keyCornerRadius, style: .continuous)
-                    .stroke(.white.opacity(isActive ? 0.88 : 0.18), lineWidth: isActive ? 2 : 1)
-            )
-            .scaleEffect(isActive ? theme.activeKeyScale : 1)
-            .shadow(color: .black.opacity(isActive ? 0.35 : 0), radius: 6, y: 2)
+        Button {
+            onSelect?(key)
+        } label: {
+            Text(key.displayText)
+                .font(.custom(theme.keyFontName, size: theme.labelFontSize).weight(.semibold))
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.7)
+                .frame(width: width, height: theme.keyHeight)
+                .background(
+                    RoundedRectangle(cornerRadius: theme.keyCornerRadius, style: .continuous)
+                        .fill(palette.color(for: assignment.finger).opacity(keyOpacity))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: theme.keyCornerRadius, style: .continuous)
+                        .stroke(.white.opacity(isActive ? 0.88 : 0.18), lineWidth: isActive ? 2 : 1)
+                )
+                .scaleEffect(isActive ? theme.activeKeyScale : 1)
+                .shadow(color: .black.opacity(isActive ? 0.35 : 0), radius: 6, y: 2)
+        }
+        .buttonStyle(.plain)
+        .disabled(onSelect == nil)
     }
 
     private var keyOpacity: Double {

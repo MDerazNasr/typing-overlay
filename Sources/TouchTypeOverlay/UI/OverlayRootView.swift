@@ -5,17 +5,20 @@ struct OverlayRootView: View {
     let layout: any KeyboardLayoutProviding
     let mapping: any FingerMappingProviding
     let theme: OverlayTheme
+    let onKeySelected: ((KeyboardKey) -> Void)?
 
     init(
         appState: AppState,
         layout: any KeyboardLayoutProviding = QwertyCompactLayout(),
         mapping: any FingerMappingProviding = StandardQwertyFingerMapping(),
-        theme: OverlayTheme = .default
+        theme: OverlayTheme = .default,
+        onKeySelected: ((KeyboardKey) -> Void)? = nil
     ) {
         self.appState = appState
         self.layout = layout
         self.mapping = mapping
         self.theme = theme
+        self.onKeySelected = onKeySelected
     }
 
     var body: some View {
@@ -31,7 +34,8 @@ struct OverlayRootView: View {
                 mapping: mapping,
                 theme: theme,
                 activeKey: appState.activeKey,
-                activeFinger: appState.activeFinger
+                activeFinger: appState.activeFinger,
+                onKeySelected: onKeySelected
             )
         }
         .padding(theme.overlayPadding)

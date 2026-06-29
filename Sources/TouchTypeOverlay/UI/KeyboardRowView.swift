@@ -6,6 +6,7 @@ struct KeyboardRowView: View {
     let theme: OverlayTheme
     let activeKey: KeyIdentity?
     let activeFinger: Finger?
+    let onKeySelected: ((KeyboardKey) -> Void)?
 
     var body: some View {
         GeometryReader { proxy in
@@ -22,7 +23,8 @@ struct KeyboardRowView: View {
                         theme: theme,
                         width: unitWidth * key.width,
                         isActive: activeKey == key.identity,
-                        isInActiveFingerZone: activeFinger == assignment.finger
+                        isInActiveFingerZone: activeFinger == assignment.finger,
+                        onSelect: onKeySelected
                     )
                 }
             }
@@ -38,7 +40,8 @@ struct KeyboardRowView_Previews: PreviewProvider {
             mapping: StandardQwertyFingerMapping(),
             theme: .default,
             activeKey: KeyIdentity("T"),
-            activeFinger: .leftIndex
+            activeFinger: .leftIndex,
+            onKeySelected: nil
         )
         .padding()
     }
