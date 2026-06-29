@@ -9,6 +9,7 @@ Added typing activity state, an inactivity timer, controller-driven timer reset 
 - `InactivityTimer` is hidden behind `InactivityTiming` so timer behavior can be tested without waiting for real time.
 - `AppState` owns the integration between key assignment and typing activity so UI views only render active state.
 - Unknown keys cancel typing activity and clear finger assignment paths to prevent stale highlights.
+- App startup injects a simulated `T` event so the overlay is visible before real keyboard input exists.
 
 ## Test Result
 

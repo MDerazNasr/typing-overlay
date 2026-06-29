@@ -9,5 +9,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.setActivationPolicy(.accessory)
         overlayWindowController = OverlayWindowController(appState: appState)
         overlayWindowController?.show()
+        appState.setActiveKey(KeyIdentity("T"))
     }
 }
