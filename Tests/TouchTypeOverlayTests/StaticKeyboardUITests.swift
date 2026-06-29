@@ -16,6 +16,10 @@ final class StaticKeyboardUITests: XCTestCase {
         XCTAssertLessThanOrEqual(theme.keyOpacity, 1)
         XCTAssertGreaterThan(theme.overlayOpacity, 0)
         XCTAssertLessThanOrEqual(theme.overlayOpacity, 1)
+        XCTAssertGreaterThanOrEqual(theme.inactiveOverlayOpacity, 0)
+        XCTAssertLessThanOrEqual(theme.inactiveOverlayOpacity, 1)
+        XCTAssertGreaterThan(theme.fadeInDuration, 0)
+        XCTAssertGreaterThan(theme.fadeOutDuration, 0)
         XCTAssertFalse(theme.keyFontName.isEmpty)
     }
 

@@ -44,6 +44,11 @@ struct OverlayRootView: View {
             RoundedRectangle(cornerRadius: theme.overlayCornerRadius, style: .continuous)
                 .fill(.black.opacity(theme.overlayOpacity))
         )
+        .opacity(appState.isTypingActive ? 1 : theme.inactiveOverlayOpacity)
+        .animation(
+            .easeOut(duration: appState.isTypingActive ? theme.fadeInDuration : theme.fadeOutDuration),
+            value: appState.isTypingActive
+        )
         .padding()
     }
 }
