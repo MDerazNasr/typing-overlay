@@ -14,7 +14,7 @@ struct OverlayTheme {
     let keyOpacity: Double = 0.84
     let activeKeyOpacity: Double = 1.0
     let fingerZoneOpacity: Double = 0.93
-    let overlayOpacity: Double = 0.74
+    let overlayOpacity: Double = 1.0
     let inactiveOverlayOpacity: Double = 0.0
     let fadeInDuration: Double = 0.14
     let fadeOutDuration: Double = 0.32

@@ -10,6 +10,8 @@ Added typing activity state, an inactivity timer, controller-driven timer reset 
 - `AppState` owns the integration between key assignment and typing activity so UI views only render active state.
 - Unknown keys cancel typing activity and clear finger assignment paths to prevent stale highlights.
 - App startup injects a simulated `T` event so the overlay is visible before real keyboard input exists.
+- The temporary inactivity delay is 6 seconds so the overlay remains inspectable before real keyboard input exists.
+- The overlay background is fully opaque because the HUD should not show desktop content through it.
 
 ## Test Result
 
