@@ -58,6 +58,20 @@ final class AppStateTests: XCTestCase {
         XCTAssertFalse(appState.isTypingActive)
     }
 
+    func testActiveKeyClearsOnTimeout() {
+        let timer = ManualInactivityTimer()
+        let appState = AppState(fingerMapping: StandardQwertyFingerMapping(), inactivityTimer: timer)
+
+        appState.setActiveKey(KeyIdentity("T"))
+        timer.fire()
+
+        XCTAssertNil(appState.activeKey)
+        XCTAssertNil(appState.activeFinger)
+        XCTAssertNil(appState.activeAssignment)
+        XCTAssertNil(appState.lastDisplayText)
+        XCTAssertFalse(appState.isTypingActive)
+    }
+
     func testSimulatedPreviewKeysMatchExpectedLabels() {
         let appState = AppState()
 
@@ -86,5 +100,24 @@ final class AppStateTests: XCTestCase {
             XCTAssertNotNil(appState.activeFinger, "\(key.displayText) should map to a finger")
             XCTAssertTrue(appState.isTypingActive)
         }
+    }
+}
+
+@MainActor
+private final class ManualInactivityTimer: InactivityTiming {
+    private var action: (@MainActor () -> Void)?
+
+    func schedule(after delay: TimeInterval, _ action: @escaping @MainActor () -> Void) {
+        self.action = action
+    }
+
+    func cancel() {
+        action = nil
+    }
+
+    func fire() {
+        let pendingAction = action
+        action = nil
+        pendingAction?()
     }
 }

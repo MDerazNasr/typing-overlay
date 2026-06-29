@@ -10,9 +10,21 @@ final class AppState: ObservableObject {
     @Published var lastDisplayText: String?
 
     private let fingerMapping: any FingerMappingProviding
+    private let inactivityTimer: InactivityTiming
+    private lazy var typingActivityController = TypingActivityController(timer: inactivityTimer) { [weak self] in
+        self?.clearActiveKeyFromInactivity()
+    }
 
-    init(fingerMapping: any FingerMappingProviding = StandardQwertyFingerMapping()) {
+    convenience init(fingerMapping: any FingerMappingProviding = StandardQwertyFingerMapping()) {
+        self.init(fingerMapping: fingerMapping, inactivityTimer: InactivityTimer())
+    }
+
+    init(
+        fingerMapping: any FingerMappingProviding,
+        inactivityTimer: InactivityTiming
+    ) {
         self.fingerMapping = fingerMapping
+        self.inactivityTimer = inactivityTimer
     }
 
     func setActiveKey(_ key: KeyIdentity, displayText: String? = nil) {
@@ -23,9 +35,20 @@ final class AppState: ObservableObject {
         activeAssignment = assignment.finger == .unknown ? nil : assignment
         lastDisplayText = displayText ?? key.value
         isTypingActive = assignment.finger != .unknown
+
+        if assignment.finger == .unknown {
+            typingActivityController.clearTypingActivity()
+        } else {
+            typingActivityController.registerTypingActivity()
+        }
     }
 
     func clearActiveKey() {
+        typingActivityController.clearTypingActivity()
+        clearActiveKeyFromInactivity()
+    }
+
+    private func clearActiveKeyFromInactivity() {
         activeKey = nil
         activeFinger = nil
         activeAssignment = nil
