@@ -39,6 +39,14 @@ final class KeyCodeTranslatorTests: XCTestCase {
         XCTAssertEqual(translator.keyIdentity(for: 54), KeyIdentity("RightCommand"))
         XCTAssertEqual(translator.keyIdentity(for: 61), KeyIdentity("RightAlt"))
         XCTAssertEqual(translator.keyIdentity(for: 62), KeyIdentity("RightControl"))
+        XCTAssertEqual(translator.keyIdentity(for: 63), KeyIdentity("Fn"))
+    }
+
+    func testArrowKeyCodes() {
+        XCTAssertEqual(translator.keyIdentity(for: 123), KeyIdentity("LeftArrow"))
+        XCTAssertEqual(translator.keyIdentity(for: 124), KeyIdentity("RightArrow"))
+        XCTAssertEqual(translator.keyIdentity(for: 125), KeyIdentity("DownArrow"))
+        XCTAssertEqual(translator.keyIdentity(for: 126), KeyIdentity("UpArrow"))
     }
 
     func testOuterColumnKeyCodes() {

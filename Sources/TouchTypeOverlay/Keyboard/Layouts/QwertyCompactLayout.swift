@@ -62,14 +62,17 @@ struct QwertyCompactLayout: KeyboardLayoutProviding {
             KeyboardKey("RightShift", displayText: "Shift", width: 2.75)
         ]),
         KeyboardRow(id: 4, keys: [
+            KeyboardKey("Fn", displayText: "fn", width: 1.25),
             KeyboardKey("LeftControl", displayText: "Ctrl", width: 1.25),
-            KeyboardKey("LeftCommand", displayText: "Cmd", width: 1.25),
             KeyboardKey("LeftAlt", displayText: "Alt", width: 1.25),
-            KeyboardKey("Space", displayText: "Spacebar", width: 6.25),
-            KeyboardKey("RightAlt", displayText: "Alt", width: 1.25),
+            KeyboardKey("LeftCommand", displayText: "Cmd", width: 1.25),
+            KeyboardKey("Space", displayText: "Spacebar", width: 5.0),
             KeyboardKey("RightCommand", displayText: "Cmd", width: 1.25),
-            KeyboardKey("Menu", width: 1.25),
-            KeyboardKey("RightControl", displayText: "Ctrl", width: 1.25)
+            KeyboardKey("RightAlt", displayText: "Alt", width: 1.25),
+            KeyboardKey("LeftArrow", displayText: "Left", width: 0.625),
+            KeyboardKey("DownArrow", displayText: "Down", width: 0.625),
+            KeyboardKey("UpArrow", displayText: "Up", width: 0.625),
+            KeyboardKey("RightArrow", displayText: "Right", width: 0.625)
         ])
     ]
 }

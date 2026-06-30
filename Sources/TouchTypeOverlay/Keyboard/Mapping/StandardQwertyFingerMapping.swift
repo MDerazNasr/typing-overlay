@@ -23,14 +23,14 @@ struct StandardQwertyFingerMapping: FingerMappingProviding {
     private static func buildAssignments() -> [KeyIdentity: Finger] {
         var result: [KeyIdentity: Finger] = [:]
 
-        add(["`", "1", "Q", "A", "Z", "Tab", "CapsLock", "LeftShift", "LeftControl", "LeftCommand"], to: .leftPinky, in: &result)
+        add(["`", "1", "Q", "A", "Z", "Tab", "CapsLock", "LeftShift", "Fn", "LeftControl", "LeftCommand"], to: .leftPinky, in: &result)
         add(["2", "W", "S", "X"], to: .leftRing, in: &result)
         add(["3", "E", "D", "C"], to: .leftMiddle, in: &result)
         add(["4", "5", "R", "T", "F", "G", "V", "B"], to: .leftIndex, in: &result)
         add(["6", "7", "Y", "U", "H", "J", "N", "M"], to: .rightIndex, in: &result)
         add(["8", "I", "K", ","], to: .rightMiddle, in: &result)
         add(["9", "O", "L", "."], to: .rightRing, in: &result)
-        add(["0", "-", "=", "P", "[", "]", ";", "'", "/", "\\", "RightShift", "RightCommand", "Menu", "RightControl", "Return", "Delete"], to: .rightPinky, in: &result)
+        add(["0", "-", "=", "P", "[", "]", ";", "'", "/", "\\", "RightShift", "RightCommand", "LeftArrow", "DownArrow", "UpArrow", "RightArrow", "Return", "Delete"], to: .rightPinky, in: &result)
         add(["LeftAlt", "Space", "RightAlt"], to: .thumb, in: &result)
 
         return result

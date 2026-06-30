@@ -71,6 +71,11 @@ struct KeyCodeTranslator: KeyCodeTranslating {
         59: KeyIdentity("LeftControl"),
         60: KeyIdentity("RightShift"),
         61: KeyIdentity("RightAlt"),
-        62: KeyIdentity("RightControl")
+        62: KeyIdentity("RightControl"),
+        63: KeyIdentity("Fn"),
+        123: KeyIdentity("LeftArrow"),
+        124: KeyIdentity("RightArrow"),
+        125: KeyIdentity("DownArrow"),
+        126: KeyIdentity("UpArrow")
     ]
 }

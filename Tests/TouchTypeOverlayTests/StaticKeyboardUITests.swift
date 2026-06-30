@@ -45,7 +45,7 @@ final class StaticKeyboardUITests: XCTestCase {
         XCTAssertEqual(rows[1], ["Tab", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "{", "}", "|"])
         XCTAssertEqual(rows[2], ["Caps", "A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'", "Enter"])
         XCTAssertEqual(rows[3], ["Shift", "Z", "X", "C", "V", "B", "N", "M", ",", ".", "/", "Shift"])
-        XCTAssertEqual(rows[4], ["Ctrl", "Cmd", "Alt", "Spacebar", "Alt", "Cmd", "Menu", "Ctrl"])
+        XCTAssertEqual(rows[4], ["fn", "Ctrl", "Alt", "Cmd", "Spacebar", "Cmd", "Alt", "Left", "Down", "Up", "Right"])
     }
 
     func testCompactLayoutRowsUseUniformWidthUnits() {
