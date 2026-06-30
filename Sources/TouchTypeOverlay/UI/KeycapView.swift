@@ -6,6 +6,7 @@ struct KeycapView: View {
     let theme: OverlayTheme
     let palette: FingerColorPalette
     let width: CGFloat
+    let height: CGFloat
     let isActive: Bool
     let isInActiveFingerZone: Bool
     let onSelect: ((KeyboardKey) -> Void)?
@@ -16,6 +17,7 @@ struct KeycapView: View {
         theme: OverlayTheme = .default,
         palette: FingerColorPalette = .standard,
         width: CGFloat? = nil,
+        height: CGFloat? = nil,
         isActive: Bool = false,
         isInActiveFingerZone: Bool = false,
         onSelect: ((KeyboardKey) -> Void)? = nil
@@ -25,6 +27,7 @@ struct KeycapView: View {
         self.theme = theme
         self.palette = palette
         self.width = width ?? 34 * key.width
+        self.height = height ?? theme.keyHeight
         self.isActive = isActive
         self.isInActiveFingerZone = isInActiveFingerZone
         self.onSelect = onSelect
@@ -42,7 +45,7 @@ struct KeycapView: View {
             //     .lineLimit(2)
             //     .minimumScaleFactor(0.7)
             Color.clear
-                .frame(width: width, height: theme.keyHeight)
+                .frame(width: width, height: height)
                 .background(
                     RoundedRectangle(cornerRadius: theme.keyCornerRadius, style: .continuous)
                         .fill(palette.color(for: assignment.finger).opacity(keyOpacity))

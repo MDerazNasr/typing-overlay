@@ -15,7 +15,7 @@ final class FingerMappingTests: XCTestCase {
     }
 
     func testLeftPinkyAssignments() {
-        assert(["`", "1", "Q", "A", "Z", "Tab", "CapsLock", "LeftShift", "Fn", "LeftControl", "LeftCommand"], mapTo: .leftPinky)
+        assert(["`", "1", "Q", "A", "Z", "Tab", "CapsLock", "LeftShift", "Fn", "LeftControl"], mapTo: .leftPinky)
     }
 
     func testLeftRingAssignments() {
@@ -43,11 +43,11 @@ final class FingerMappingTests: XCTestCase {
     }
 
     func testRightPinkyAssignments() {
-        assert(["0", "-", "=", "P", "[", "]", ";", "'", "/", "\\", "RightShift", "RightCommand", "LeftArrow", "DownArrow", "UpArrow", "RightArrow", "Return", "Delete"], mapTo: .rightPinky)
+        assert(["0", "-", "=", "P", "[", "]", ";", "'", "/", "\\", "RightShift", "LeftArrow", "DownArrow", "UpArrow", "RightArrow", "Return", "Delete"], mapTo: .rightPinky)
     }
 
     func testThumbAssignment() {
-        assert(["LeftAlt", "Space", "RightAlt"], mapTo: .thumb)
+        assert(["LeftAlt", "LeftCommand", "Space", "RightCommand", "RightAlt"], mapTo: .thumb)
     }
 
     func testUnknownAssignment() {
