@@ -1,7 +1,8 @@
 # Keyboard Monitoring
 
-TouchType Overlay uses a listen-only `CGEventTap` to observe key down events.
-The app returns every event unchanged and does not log typed text.
+TouchType Overlay uses a listen-only `CGEventTap` to observe key down and
+modifier flag-change events. The app returns every event unchanged and does not
+log typed text.
 
 ## Permission Setup
 

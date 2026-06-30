@@ -32,6 +32,26 @@ final class KeyCodeTranslatorTests: XCTestCase {
         XCTAssertEqual(translator.keyIdentity(for: 49), KeyIdentity("Space"))
     }
 
+    func testBottomRowModifierKeyCodes() {
+        XCTAssertEqual(translator.keyIdentity(for: 55), KeyIdentity("LeftCommand"))
+        XCTAssertEqual(translator.keyIdentity(for: 58), KeyIdentity("LeftAlt"))
+        XCTAssertEqual(translator.keyIdentity(for: 59), KeyIdentity("LeftControl"))
+        XCTAssertEqual(translator.keyIdentity(for: 54), KeyIdentity("RightCommand"))
+        XCTAssertEqual(translator.keyIdentity(for: 61), KeyIdentity("RightAlt"))
+        XCTAssertEqual(translator.keyIdentity(for: 62), KeyIdentity("RightControl"))
+    }
+
+    func testOuterColumnKeyCodes() {
+        XCTAssertEqual(translator.keyIdentity(for: 50), KeyIdentity("`"))
+        XCTAssertEqual(translator.keyIdentity(for: 48), KeyIdentity("Tab"))
+        XCTAssertEqual(translator.keyIdentity(for: 57), KeyIdentity("CapsLock"))
+        XCTAssertEqual(translator.keyIdentity(for: 56), KeyIdentity("LeftShift"))
+        XCTAssertEqual(translator.keyIdentity(for: 51), KeyIdentity("Delete"))
+        XCTAssertEqual(translator.keyIdentity(for: 42), KeyIdentity("\\"))
+        XCTAssertEqual(translator.keyIdentity(for: 36), KeyIdentity("Return"))
+        XCTAssertEqual(translator.keyIdentity(for: 60), KeyIdentity("RightShift"))
+    }
+
     func testUnknownKeyCodeReturnsNil() {
         XCTAssertNil(translator.keyIdentity(for: 122))
     }

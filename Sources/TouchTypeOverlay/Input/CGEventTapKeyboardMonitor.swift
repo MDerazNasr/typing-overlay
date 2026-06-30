@@ -12,7 +12,10 @@ final class CGEventTapKeyboardMonitor: KeyboardEventMonitoring {
             return true
         }
 
-        let eventMask = CGEventMask(1 << CGEventType.keyDown.rawValue)
+        let eventMask = CGEventMask(
+            (1 << CGEventType.keyDown.rawValue) |
+            (1 << CGEventType.flagsChanged.rawValue)
+        )
         let context = Unmanaged.passUnretained(self).toOpaque()
 
         guard let eventTap = CGEvent.tapCreate(
@@ -54,7 +57,7 @@ final class CGEventTapKeyboardMonitor: KeyboardEventMonitoring {
     }
 
     private static let eventTapCallback: CGEventTapCallBack = { _, type, event, userInfo in
-        guard type == .keyDown, let userInfo else {
+        guard (type == .keyDown || type == .flagsChanged), let userInfo else {
             return Unmanaged.passUnretained(event)
         }
 

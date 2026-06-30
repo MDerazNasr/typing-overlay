@@ -63,6 +63,7 @@ struct KeyCodeTranslator: KeyCodeTranslating {
         49: KeyIdentity("Space"),
         50: KeyIdentity("`"),
         51: KeyIdentity("Delete"),
+        54: KeyIdentity("RightCommand"),
         55: KeyIdentity("LeftCommand"),
         56: KeyIdentity("LeftShift"),
         57: KeyIdentity("CapsLock"),
