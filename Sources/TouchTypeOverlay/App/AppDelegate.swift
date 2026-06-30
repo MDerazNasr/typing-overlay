@@ -5,17 +5,56 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let appState = AppState()
     private var overlayWindowController: OverlayWindowController?
     private var keyboardInputController: KeyboardInputController?
+    private var menuBarController: MenuBarController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
         overlayWindowController = OverlayWindowController(appState: appState)
         overlayWindowController?.show()
+        appState.isOverlayEnabled = true
 
         keyboardInputController = KeyboardInputController(appState: appState)
-        keyboardInputController?.start()
+        startKeyboardInput()
+
+        menuBarController = MenuBarController()
+        menuBarController?.onEnableOverlay = { [weak self] in
+            self?.enableOverlay()
+        }
+        menuBarController?.onDisableOverlay = { [weak self] in
+            self?.disableOverlay()
+        }
+        menuBarController?.onShowPermissionHelp = {
+            NSWorkspace.shared.open(URL(fileURLWithPath: "/System/Library/PreferencePanes/Security.prefPane"))
+        }
+        menuBarController?.onQuit = {
+            NSApp.terminate(nil)
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         keyboardInputController?.stop()
+    }
+
+    private func enableOverlay() {
+        appState.isOverlayEnabled = true
+        menuBarController?.setOverlayEnabled(true)
+        overlayWindowController?.show()
+        startKeyboardInput()
+    }
+
+    private func disableOverlay() {
+        appState.isOverlayEnabled = false
+        menuBarController?.setOverlayEnabled(false)
+        keyboardInputController?.stop()
+        appState.clearActiveKey()
+        overlayWindowController?.hide()
+    }
+
+    private func startKeyboardInput() {
+        guard appState.isOverlayEnabled else {
+            return
+        }
+
+        keyboardInputController?.start()
     }
 }

@@ -79,11 +79,30 @@ final class KeyboardInputControllerTests: XCTestCase {
         XCTAssertEqual(appState.activeKey, KeyIdentity("K"))
         XCTAssertEqual(appState.activeFinger, .rightMiddle)
     }
+
+    func testStopDisconnectsMonitorCallback() async {
+        let appState = AppState()
+        let monitor = StubKeyboardEventMonitor()
+        let controller = KeyboardInputController(
+            appState: appState,
+            translator: KeyCodeTranslator(),
+            eventMonitor: monitor
+        )
+
+        controller.start()
+        controller.stop()
+        monitor.emit(keyCode: 17)
+        await Task.yield()
+
+        XCTAssertNil(appState.activeKey)
+        XCTAssertTrue(monitor.didStop)
+    }
 }
 
 private final class StubKeyboardEventMonitor: KeyboardEventMonitoring {
     var onKeyDown: ((UInt16) -> Void)?
     private(set) var didStart = false
+    private(set) var didStop = false
     private let shouldStart: Bool
 
     init(shouldStart: Bool = true) {
@@ -95,7 +114,9 @@ private final class StubKeyboardEventMonitor: KeyboardEventMonitoring {
         return shouldStart
     }
 
-    func stop() {}
+    func stop() {
+        didStop = true
+    }
 
     func emit(keyCode: UInt16) {
         onKeyDown?(keyCode)
