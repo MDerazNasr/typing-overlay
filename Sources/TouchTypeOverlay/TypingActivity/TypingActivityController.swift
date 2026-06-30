@@ -8,7 +8,7 @@ final class TypingActivityController {
     private let onInactivity: @MainActor () -> Void
 
     init(
-        inactivityDelay: TimeInterval = 6.0,
+        inactivityDelay: TimeInterval = 4.0,
         timer: InactivityTiming,
         onInactivity: @escaping @MainActor () -> Void
     ) {
@@ -18,7 +18,7 @@ final class TypingActivityController {
     }
 
     convenience init(
-        inactivityDelay: TimeInterval = 6.0,
+        inactivityDelay: TimeInterval = 4.0,
         onInactivity: @escaping @MainActor () -> Void
     ) {
         self.init(

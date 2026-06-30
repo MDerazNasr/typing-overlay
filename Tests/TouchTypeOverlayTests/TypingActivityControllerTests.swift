@@ -51,6 +51,15 @@ final class TypingActivityControllerTests: XCTestCase {
         XCTAssertTrue(controller.state.isTypingActive)
         XCTAssertFalse(didExpire)
     }
+
+    func testDefaultInactivityDelayIsFourSeconds() {
+        let timer = ManualInactivityTimer()
+        let controller = TypingActivityController(timer: timer) {}
+
+        controller.registerTypingActivity()
+
+        XCTAssertEqual(timer.lastScheduledDelay, 4.0)
+    }
 }
 
 @MainActor
@@ -58,12 +67,14 @@ private final class ManualInactivityTimer: InactivityTiming {
     private var action: (@MainActor () -> Void)?
     private(set) var scheduleCount = 0
     private(set) var cancelCount = 0
+    private(set) var lastScheduledDelay: TimeInterval?
 
     func schedule(after delay: TimeInterval, _ action: @escaping @MainActor () -> Void) {
         if self.action != nil {
             cancelCount += 1
         }
         scheduleCount += 1
+        lastScheduledDelay = delay
         self.action = action
     }
 
