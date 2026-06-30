@@ -24,7 +24,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self?.disableOverlay()
         }
         menuBarController?.onShowPermissionHelp = {
-            NSWorkspace.shared.open(URL(fileURLWithPath: "/System/Library/PreferencePanes/Security.prefPane"))
+            PermissionSettingsOpener().openPermissionSettings()
         }
         menuBarController?.onQuit = {
             NSApp.terminate(nil)

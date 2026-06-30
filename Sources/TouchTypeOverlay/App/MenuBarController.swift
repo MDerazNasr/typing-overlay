@@ -36,7 +36,7 @@ final class MenuBarController: NSObject {
         disableItem.target = self
 
         let permissionItem = NSMenuItem(
-            title: "Show Permission Help",
+            title: "Open Permission Settings",
             action: #selector(showPermissionHelp),
             keyEquivalent: ""
         )

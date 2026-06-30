@@ -24,12 +24,7 @@ struct OverlayRootView: View {
     var body: some View {
         VStack(spacing: theme.rowSpacing + 6) {
             if appState.permissionStatus == .denied {
-                Text("Enable Accessibility permission for TouchType Overlay")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .multilineTextAlignment(.center)
-                    .lineLimit(2)
-                    .frame(maxWidth: .infinity)
+                PermissionWarningView()
             }
 
             FingerLabelView(
