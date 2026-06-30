@@ -8,6 +8,7 @@ final class AppState: ObservableObject {
     @Published var activeFinger: Finger?
     @Published var activeAssignment: FingerAssignment?
     @Published var lastDisplayText: String?
+    @Published var permissionStatus: PermissionStatus = .unknown
 
     private let fingerMapping: any FingerMappingProviding
     private let inactivityTimer: InactivityTiming
@@ -46,6 +47,10 @@ final class AppState: ObservableObject {
     func clearActiveKey() {
         typingActivityController.clearTypingActivity()
         clearActiveKeyFromInactivity()
+    }
+
+    func setPermissionStatus(_ permissionStatus: PermissionStatus) {
+        self.permissionStatus = permissionStatus
     }
 
     private func clearActiveKeyFromInactivity() {

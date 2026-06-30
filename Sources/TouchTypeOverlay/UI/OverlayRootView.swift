@@ -23,6 +23,15 @@ struct OverlayRootView: View {
 
     var body: some View {
         VStack(spacing: theme.rowSpacing + 6) {
+            if appState.permissionStatus == .denied {
+                Text("Enable Accessibility permission for TouchType Overlay")
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .frame(maxWidth: .infinity)
+            }
+
             FingerLabelView(
                 displayText: appState.lastDisplayText,
                 assignment: appState.activeAssignment,
@@ -44,12 +53,16 @@ struct OverlayRootView: View {
             RoundedRectangle(cornerRadius: theme.overlayCornerRadius, style: .continuous)
                 .fill(.black.opacity(theme.overlayOpacity))
         )
-        .opacity(appState.isTypingActive ? 1 : theme.inactiveOverlayOpacity)
+        .opacity(shouldShowOverlay ? 1 : theme.inactiveOverlayOpacity)
         .animation(
-            .easeOut(duration: appState.isTypingActive ? theme.fadeInDuration : theme.fadeOutDuration),
-            value: appState.isTypingActive
+            .easeOut(duration: shouldShowOverlay ? theme.fadeInDuration : theme.fadeOutDuration),
+            value: shouldShowOverlay
         )
         .padding()
+    }
+
+    private var shouldShowOverlay: Bool {
+        appState.isTypingActive || appState.permissionStatus == .denied
     }
 }
 

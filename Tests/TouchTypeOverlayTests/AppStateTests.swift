@@ -58,6 +58,14 @@ final class AppStateTests: XCTestCase {
         XCTAssertFalse(appState.isTypingActive)
     }
 
+    func testSetPermissionStatus() {
+        let appState = AppState()
+
+        appState.setPermissionStatus(.denied)
+
+        XCTAssertEqual(appState.permissionStatus, .denied)
+    }
+
     func testActiveKeyClearsOnTimeout() {
         let timer = ManualInactivityTimer()
         let appState = AppState(fingerMapping: StandardQwertyFingerMapping(), inactivityTimer: timer)
