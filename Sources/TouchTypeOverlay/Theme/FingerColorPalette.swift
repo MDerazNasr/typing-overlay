@@ -6,23 +6,23 @@ struct FingerColorPalette {
     func color(for finger: Finger) -> Color {
         switch finger {
         case .leftPinky:
-            return Color(red: 0.98, green: 0.15, blue: 0.24)
+            return Color(red: 1.00, green: 0.05, blue: 0.12)
         case .leftRing:
-            return Color(red: 1.00, green: 0.44, blue: 0.08)
+            return Color(red: 1.00, green: 0.52, blue: 0.00)
         case .leftMiddle:
-            return Color(red: 0.96, green: 0.74, blue: 0.04)
+            return Color(red: 1.00, green: 0.88, blue: 0.00)
         case .leftIndex:
-            return Color(red: 0.14, green: 0.78, blue: 0.30)
+            return Color(red: 0.00, green: 0.90, blue: 0.22)
         case .rightIndex:
-            return Color(red: 0.00, green: 0.78, blue: 0.80)
+            return Color(red: 0.00, green: 0.92, blue: 0.95)
         case .rightMiddle:
-            return Color(red: 0.18, green: 0.42, blue: 1.00)
+            return Color(red: 0.04, green: 0.26, blue: 1.00)
         case .rightRing:
-            return Color(red: 0.62, green: 0.28, blue: 1.00)
+            return Color(red: 0.68, green: 0.12, blue: 1.00)
         case .rightPinky:
-            return Color(red: 1.00, green: 0.22, blue: 0.70)
+            return Color(red: 1.00, green: 0.00, blue: 0.78)
         case .thumb:
-            return Color(red: 0.16, green: 0.46, blue: 0.98)
+            return Color(red: 0.00, green: 0.52, blue: 1.00)
         case .unknown:
             return Color.gray
         }
