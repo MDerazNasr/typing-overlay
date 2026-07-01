@@ -2,22 +2,48 @@
 
 ## Automated Tests
 
-- Unit tests for domain models.
-- Unit tests for keyboard layout.
-- Unit tests for finger mapping.
-- Unit tests for key code translation.
-- Unit tests for typing activity state.
+- Finger mapping.
+- Keyboard layout and visible key coverage.
+- Key code translation.
+- Typing activity state and inactivity delay.
+- AppState active key and finger assignment updates.
+- KeyboardInputController event handling and stop behavior.
+- Overlay positioning.
+- Permission warning copy.
 
-## Manual macOS Checks
+Run:
 
-- App launches as a native macOS app.
-- Overlay is click through when implemented.
-- Overlay appears above normal windows when implemented.
-- Key observation does not consume typed input when implemented.
-- Permission messaging is visible when required.
+```sh
+swift test
+```
 
-## Phase 1 Check
+## Manual MVP Checklist
 
-- Swift package builds.
-- XCTest target runs.
-- Skeleton app target contains no keyboard input, mapping, overlay window, sounds, or settings implementation.
+Use the packaged app:
+
+```sh
+scripts/package_app.sh
+open "dist/TouchType Overlay.app"
+```
+
+- Launch without keyboard permissions and confirm graceful warning.
+- Open permission settings from the menu-bar item.
+- Grant Accessibility and Input Monitoring if required.
+- Relaunch after permission changes.
+- Type in TextEdit and confirm overlay reacts.
+- Type in VS Code and confirm overlay does not steal focus.
+- Type in a browser and confirm overlay reacts.
+- Type in Terminal and confirm overlay reacts.
+- Hold A and confirm no crash or broken UI flood.
+- Press punctuation keys: semicolon, comma, period, slash.
+- Press Space and confirm Thumb label.
+- Click through the overlay and confirm the underlying app receives the click.
+- Stop typing and confirm fade-out after about four seconds.
+- Toggle overlay off from the menu bar and confirm typing does not show overlay.
+- Toggle overlay on and confirm normal behavior resumes.
+- Change each Position menu item and confirm the overlay moves.
+- Quit the app and confirm the listener stops.
+
+## Regression Rule
+
+Every bug fix should add either a unit test or a manual checklist item.

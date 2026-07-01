@@ -80,7 +80,7 @@ final class AppStateTests: XCTestCase {
         XCTAssertFalse(appState.isTypingActive)
     }
 
-    func testSimulatedPreviewKeysMatchExpectedLabels() {
+    func testRepresentativeVisibleKeysMatchExpectedLabels() {
         let appState = AppState()
 
         appState.setActiveKey(KeyIdentity("T"))
@@ -96,7 +96,7 @@ final class AppStateTests: XCTestCase {
         XCTAssertEqual(appState.activeFinger, .thumb)
     }
 
-    func testEveryVisibleSimulationKeyUpdatesFinger() {
+    func testEveryVisibleKeyUpdatesFinger() {
         let appState = AppState()
         let keys = QwertyCompactLayout().rows.flatMap(\.keys)
 

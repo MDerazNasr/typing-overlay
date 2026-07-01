@@ -16,4 +16,5 @@ Use this checklist for Phase 10 menu-bar behavior.
 12. Relaunch the app and confirm normal overlay behavior returns.
 
 Expected behavior: disabling stops keyboard monitoring and clears the current
-highlight. Quitting stops keyboard monitoring before the process exits.
+highlight. Quitting stops keyboard monitoring before the process exits. The
+default position for the MVP is Bottom Center.

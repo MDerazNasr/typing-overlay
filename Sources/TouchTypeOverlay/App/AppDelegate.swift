@@ -6,11 +6,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var overlayWindowController: OverlayWindowController?
     private var keyboardInputController: KeyboardInputController?
     private var menuBarController: MenuBarController?
-    private var overlayPosition: OverlayPosition = .topTrailing
+    private var overlayPosition: OverlayPosition = .bottomCenter
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
-        overlayWindowController = OverlayWindowController(appState: appState)
+        overlayWindowController = OverlayWindowController(appState: appState, position: overlayPosition)
         overlayWindowController?.show()
         appState.isOverlayEnabled = true
 
@@ -18,6 +18,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         startKeyboardInput()
 
         menuBarController = MenuBarController()
+        menuBarController?.setPosition(overlayPosition)
         menuBarController?.onEnableOverlay = { [weak self] in
             self?.enableOverlay()
         }

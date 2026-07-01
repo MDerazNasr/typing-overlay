@@ -20,7 +20,7 @@ final class MenuBarController: NSObject {
         configureStatusItem()
         configureMenu()
         setOverlayEnabled(true)
-        setPosition(.topTrailing)
+        setPosition(.bottomCenter)
     }
 
     func setOverlayEnabled(_ isEnabled: Bool) {

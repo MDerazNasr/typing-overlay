@@ -12,7 +12,7 @@ final class OverlayWindowController {
         appState: AppState,
         positioning: OverlayPositioning = OverlayPositioning(),
         windowSize: CGSize = CGSize(width: 340, height: 108),
-        position: OverlayPosition = .topTrailing
+        position: OverlayPosition = .bottomCenter
     ) {
         self.positioning = positioning
         self.windowSize = windowSize
