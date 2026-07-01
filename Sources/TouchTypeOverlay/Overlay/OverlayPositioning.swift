@@ -27,6 +27,9 @@ struct OverlayPositioning {
         case .bottomLeading:
             x = screenFrame.minX + horizontalMargin
             y = screenFrame.minY + verticalMargin
+        case .bottomCenter:
+            x = screenFrame.midX - windowSize.width / 2
+            y = screenFrame.minY + verticalMargin
         case .bottomTrailing:
             x = screenFrame.maxX - horizontalMargin - windowSize.width
             y = screenFrame.minY + verticalMargin

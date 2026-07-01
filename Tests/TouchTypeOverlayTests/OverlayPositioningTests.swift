@@ -33,6 +33,10 @@ final class OverlayPositioningTests: XCTestCase {
             CGPoint(x: 32, y: 24)
         )
         XCTAssertEqual(
+            positioning.frame(for: .bottomCenter, screenFrame: screen, windowSize: size).origin,
+            CGPoint(x: 550, y: 24)
+        )
+        XCTAssertEqual(
             positioning.frame(for: .bottomTrailing, screenFrame: screen, windowSize: size).origin,
             CGPoint(x: 1068, y: 24)
         )

@@ -2,6 +2,7 @@ enum OverlayPosition: CaseIterable, Equatable {
     case topLeading
     case topTrailing
     case bottomLeading
+    case bottomCenter
     case bottomTrailing
 
     var menuTitle: String {
@@ -12,6 +13,8 @@ enum OverlayPosition: CaseIterable, Equatable {
             return "Top Right"
         case .bottomLeading:
             return "Bottom Left"
+        case .bottomCenter:
+            return "Bottom Center"
         case .bottomTrailing:
             return "Bottom Right"
         }

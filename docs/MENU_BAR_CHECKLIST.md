@@ -10,7 +10,7 @@ Use this checklist for Phase 10 menu-bar behavior.
 6. Type visible keys and confirm the overlay does not appear.
 7. Choose Enable Overlay from the menu-bar menu.
 8. Type visible keys and confirm the overlay appears again.
-9. Choose each Position submenu item and confirm the overlay moves to that screen corner.
+9. Choose each Position submenu item and confirm the overlay moves to that screen location.
 10. Choose Open Permission Settings and confirm macOS opens Privacy & Security.
 11. Choose Quit TouchType Overlay and confirm the app exits.
 12. Relaunch the app and confirm normal overlay behavior returns.
