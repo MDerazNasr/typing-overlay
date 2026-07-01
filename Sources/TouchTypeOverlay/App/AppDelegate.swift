@@ -6,6 +6,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var overlayWindowController: OverlayWindowController?
     private var keyboardInputController: KeyboardInputController?
     private var menuBarController: MenuBarController?
+    private var overlayPosition: OverlayPosition = .topTrailing
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
@@ -25,6 +26,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         menuBarController?.onShowPermissionHelp = {
             PermissionSettingsOpener().openPermissionSettings()
+        }
+        menuBarController?.onSetPosition = { [weak self] position in
+            self?.setOverlayPosition(position)
         }
         menuBarController?.onQuit = {
             NSApp.terminate(nil)
@@ -56,5 +60,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         keyboardInputController?.start()
+    }
+
+    private func setOverlayPosition(_ position: OverlayPosition) {
+        overlayPosition = position
+        overlayWindowController?.setPosition(position)
+        menuBarController?.setPosition(position)
     }
 }

@@ -10,9 +10,10 @@ Use this checklist for Phase 10 menu-bar behavior.
 6. Type visible keys and confirm the overlay does not appear.
 7. Choose Enable Overlay from the menu-bar menu.
 8. Type visible keys and confirm the overlay appears again.
-9. Choose Open Permission Settings and confirm macOS opens Privacy & Security.
-10. Choose Quit TouchType Overlay and confirm the app exits.
-11. Relaunch the app and confirm normal overlay behavior returns.
+9. Choose each Position submenu item and confirm the overlay moves to that screen corner.
+10. Choose Open Permission Settings and confirm macOS opens Privacy & Security.
+11. Choose Quit TouchType Overlay and confirm the app exits.
+12. Relaunch the app and confirm normal overlay behavior returns.
 
 Expected behavior: disabling stops keyboard monitoring and clears the current
 highlight. Quitting stops keyboard monitoring before the process exits.
