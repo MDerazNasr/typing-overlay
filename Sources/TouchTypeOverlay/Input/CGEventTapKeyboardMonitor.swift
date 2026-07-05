@@ -6,11 +6,14 @@ final class CGEventTapKeyboardMonitor: KeyboardEventMonitoring {
 
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
+    private static var didRequestPermissions = false
 
     func start() -> Bool {
         guard eventTap == nil else {
             return true
         }
+
+        requestPermissionsIfNeeded()
 
         let eventMask = CGEventMask(
             (1 << CGEventType.keyDown.rawValue) |
@@ -54,6 +57,23 @@ final class CGEventTapKeyboardMonitor: KeyboardEventMonitoring {
 
         eventTap = nil
         runLoopSource = nil
+    }
+
+    private func requestPermissionsIfNeeded() {
+        guard !Self.didRequestPermissions else {
+            return
+        }
+
+        Self.didRequestPermissions = true
+
+        if !AXIsProcessTrusted() {
+            let options = [kAXTrustedCheckOptionPrompt.takeRetainedValue() as String: true] as CFDictionary
+            AXIsProcessTrustedWithOptions(options)
+        }
+
+        if !CGPreflightListenEventAccess() {
+            CGRequestListenEventAccess()
+        }
     }
 
     private static let eventTapCallback: CGEventTapCallBack = { _, type, event, userInfo in
