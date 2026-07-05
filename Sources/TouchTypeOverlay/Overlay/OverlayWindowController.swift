@@ -13,7 +13,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
     init(
         appState: AppState,
         positioning: OverlayPositioning = OverlayPositioning(),
-        windowSize: CGSize = CGSize(width: 340, height: 108),
+        windowSize: CGSize = CGSize(width: 340, height: 124),
         position: OverlayPosition = .bottomCenter
     ) {
         self.positioning = positioning

@@ -21,6 +21,7 @@ final class StaticKeyboardUITests: XCTestCase {
         XCTAssertGreaterThan(theme.fadeInDuration, 0)
         XCTAssertGreaterThan(theme.fadeOutDuration, 0)
         XCTAssertFalse(theme.keyFontName.isEmpty)
+        XCTAssertGreaterThan(theme.fingerLabelHeight, theme.keyHeight)
     }
 
     func testEveryVisibleKeyHasFingerAssignment() {

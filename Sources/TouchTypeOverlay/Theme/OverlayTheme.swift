@@ -19,6 +19,7 @@ struct OverlayTheme {
     let fadeInDuration: Double = 0.14
     let fadeOutDuration: Double = 0.32
     let labelFontSize: CGFloat = 6
-    let fingerLabelFontSize: CGFloat = 7
+    let fingerLabelFontSize: CGFloat = 15
+    let fingerLabelHeight: CGFloat = 30
     let activeKeyScale: CGFloat = 1.02
 }

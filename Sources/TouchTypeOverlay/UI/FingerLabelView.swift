@@ -19,17 +19,33 @@ struct FingerLabelView: View {
     }
 
     var body: some View {
-        if let displayText, let assignment {
-            Text("\(displayText) -> \(assignment.finger.displayName)")
-                .font(.custom(theme.keyFontName, size: theme.fingerLabelFontSize).weight(.semibold))
-                .foregroundStyle(.white)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 5)
-                .background(
-                    Capsule()
-                        .fill(palette.color(for: assignment.finger).opacity(0.95))
-                )
+        Text(labelText)
+            .font(.custom(theme.keyFontName, size: theme.fingerLabelFontSize).weight(.bold))
+            .foregroundStyle(.white)
+            .lineLimit(1)
+            .minimumScaleFactor(0.65)
+            .frame(maxWidth: .infinity, minHeight: theme.fingerLabelHeight)
+            .background(
+                RoundedRectangle(cornerRadius: theme.keyCornerRadius, style: .continuous)
+                    .fill(labelColor)
+            )
+            .opacity(assignment == nil ? 0 : 1)
+    }
+
+    private var labelText: String {
+        guard let displayText, let assignment else {
+            return " "
         }
+
+        return "\(displayText) -> \(assignment.finger.displayName)"
+    }
+
+    private var labelColor: Color {
+        guard let assignment else {
+            return .clear
+        }
+
+        return palette.color(for: assignment.finger).opacity(0.95)
     }
 }
 
