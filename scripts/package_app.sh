@@ -33,8 +33,6 @@ cat > "${CONTENTS_DIR}/Info.plist" <<PLIST
   <string>6.0</string>
   <key>CFBundleName</key>
   <string>${APP_NAME}</string>
-  <key>CFBundleDisplayName</key>
-  <string>${APP_NAME}</string>
   <key>CFBundleIconFile</key>
   <string>${ICON_FILE}</string>
   <key>CFBundlePackageType</key>
@@ -49,8 +47,6 @@ cat > "${CONTENTS_DIR}/Info.plist" <<PLIST
   <true/>
   <key>NSHumanReadableCopyright</key>
   <string>Personal touch typing practice utility.</string>
-  <key>NSInputMonitoringUsageDescription</key>
-  <string>TouchType Overlay needs keyboard monitoring permission to detect physical key presses and show the matching touch-typing finger guide. It does not read, store, or display the words you type.</string>
 </dict>
 </plist>
 PLIST
