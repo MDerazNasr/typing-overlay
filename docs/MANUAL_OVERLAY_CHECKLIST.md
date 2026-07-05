@@ -23,8 +23,8 @@ Run this checklist before tagging an MVP release.
 ## Overlay Behavior
 
 - Confirm the overlay is compact and bottom-center by default.
-- Confirm the overlay is transparent, borderless, click-through, and non-activating.
-- Click where the overlay is located and confirm the underlying app receives the click.
+- Confirm the overlay is transparent, borderless, draggable, and non-activating.
+- Drag the overlay, stop typing, then type again and confirm it reappears in the dragged location.
 - Stop typing and confirm the overlay fades out after about four seconds.
 - Use each Position menu item and confirm the overlay moves.
 - Move between Spaces or full-screen apps and record any inconsistent behavior.

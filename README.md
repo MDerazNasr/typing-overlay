@@ -4,7 +4,7 @@ TouchType Overlay is a native macOS menu-bar utility that shows a compact
 touch-typing finger guide while you type in other apps.
 
 The overlay appears while typing, highlights the physical key and assigned
-finger, then fades out after inactivity. It is transparent, click-through, and
+finger, then fades out after inactivity. It is transparent, draggable, and
 non-activating so it does not steal focus from the app you are using.
 
 ## MVP Features
@@ -50,6 +50,9 @@ overlay should appear while you type.
 
 Use the Position submenu to move the visualizer to Top Left, Top Right, Bottom
 Left, Bottom Center, or Bottom Right.
+
+You can also drag the visualizer. The app remembers the dragged location while
+it runs, including after the overlay fades out and reappears.
 
 ## Privacy
 

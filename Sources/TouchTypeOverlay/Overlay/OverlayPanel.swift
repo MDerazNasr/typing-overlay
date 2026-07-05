@@ -12,11 +12,16 @@ final class OverlayPanel: NSPanel {
         backgroundColor = .clear
         isOpaque = false
         hasShadow = false
-        ignoresMouseEvents = true
+        ignoresMouseEvents = false
+        isMovableByWindowBackground = true
         level = .floating
         hidesOnDeactivate = false
         isReleasedWhenClosed = false
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
+    }
+
+    override func mouseDown(with event: NSEvent) {
+        performDrag(with: event)
     }
 
     override var canBecomeKey: Bool {

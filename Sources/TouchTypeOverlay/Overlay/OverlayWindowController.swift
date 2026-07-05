@@ -2,11 +2,13 @@ import AppKit
 import SwiftUI
 
 @MainActor
-final class OverlayWindowController {
+final class OverlayWindowController: NSObject, NSWindowDelegate {
     private let panel: OverlayPanel
     private let positioning: OverlayPositioning
     private let windowSize: CGSize
     private var position: OverlayPosition
+    private var customOrigin: CGPoint?
+    private var isApplyingFrame = false
 
     init(
         appState: AppState,
@@ -17,10 +19,13 @@ final class OverlayWindowController {
         self.positioning = positioning
         self.windowSize = windowSize
         self.position = position
+        self.customOrigin = nil
 
         let screenFrame = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
         let contentFrame = positioning.frame(for: position, screenFrame: screenFrame, windowSize: windowSize)
         panel = OverlayPanel(contentRect: contentFrame)
+        super.init()
+        panel.delegate = self
         panel.contentView = NSHostingView(rootView: OverlayRootView(appState: appState))
     }
 
@@ -38,14 +43,31 @@ final class OverlayWindowController {
             return
         }
 
-        panel.setFrame(
-            positioning.frame(for: position, screenFrame: screenFrame, windowSize: windowSize),
-            display: true
-        )
+        let frame: CGRect
+        if let customOrigin {
+            frame = CGRect(origin: customOrigin, size: windowSize)
+        } else {
+            frame = positioning.frame(for: position, screenFrame: screenFrame, windowSize: windowSize)
+        }
+
+        isApplyingFrame = true
+        panel.setFrame(frame, display: true)
+        isApplyingFrame = false
     }
 
     func setPosition(_ position: OverlayPosition) {
         self.position = position
+        customOrigin = nil
         reposition()
+    }
+
+    nonisolated func windowDidMove(_ notification: Notification) {
+        Task { @MainActor in
+            guard !self.isApplyingFrame else {
+                return
+            }
+
+            self.customOrigin = self.panel.frame.origin
+        }
     }
 }

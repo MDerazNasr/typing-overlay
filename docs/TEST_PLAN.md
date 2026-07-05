@@ -37,7 +37,7 @@ open "dist/TouchType Overlay.app"
 - Hold A and confirm no crash or broken UI flood.
 - Press punctuation keys: semicolon, comma, period, slash.
 - Press Space and confirm Thumb label.
-- Click through the overlay and confirm the underlying app receives the click.
+- Drag the overlay and confirm it remembers that location after fading out and reappearing.
 - Stop typing and confirm fade-out after about four seconds.
 - Toggle overlay off from the menu bar and confirm typing does not show overlay.
 - Toggle overlay on and confirm normal behavior resumes.
