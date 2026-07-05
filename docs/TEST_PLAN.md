@@ -42,7 +42,6 @@ open "dist/TouchType Overlay.app"
 - Toggle overlay off from the menu bar and confirm typing does not show overlay.
 - Toggle overlay on and confirm normal behavior resumes.
 - Change each Position menu item and confirm the overlay moves.
-- Change each Typing Mode menu item and confirm the starting guide and colors update.
 - Quit the app and confirm the listener stops.
 
 ## Regression Rule

@@ -10,7 +10,7 @@ non-activating so it does not steal focus from the app you are using.
 ## MVP Features
 
 - Menu-bar utility with Enable Overlay, Disable Overlay, Position, permission,
-  Typing Mode, and Quit actions.
+  and Quit actions.
 - Compact US QWERTY keyboard visualizer.
 - Finger-zone colors for standard touch-typing assignments.
 - Global key observation through a listen-only `CGEventTap`.
@@ -53,14 +53,6 @@ Left, Bottom Center, or Bottom Right.
 
 You can also drag the visualizer. The app remembers the dragged location while
 it runs, including after the overlay fades out and reappears.
-
-Use the Typing Mode submenu to switch finger mapping profiles:
-
-- Standard QWERTY: start on `ASDF / JKL;` with thumbs on Space.
-- Arsenio QWERTY: start on `A S E R / N I O` with right thumb on Space. This
-  is a static approximation of the frequency-optimized advice from competitive
-  typing strategy; the real method is more dynamic and depends on surrounding
-  letters.
 
 ## Privacy
 

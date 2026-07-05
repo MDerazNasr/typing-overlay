@@ -19,7 +19,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         menuBarController = MenuBarController()
         menuBarController?.setPosition(overlayPosition)
-        menuBarController?.setMappingProfile(appState.mappingProfile)
         menuBarController?.onEnableOverlay = { [weak self] in
             self?.enableOverlay()
         }
@@ -31,9 +30,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         menuBarController?.onSetPosition = { [weak self] position in
             self?.setOverlayPosition(position)
-        }
-        menuBarController?.onSetMappingProfile = { [weak self] mappingProfile in
-            self?.setMappingProfile(mappingProfile)
         }
         menuBarController?.onQuit = {
             NSApp.terminate(nil)
@@ -71,10 +67,5 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         overlayPosition = position
         overlayWindowController?.setPosition(position)
         menuBarController?.setPosition(position)
-    }
-
-    private func setMappingProfile(_ mappingProfile: FingerMappingProfile) {
-        appState.setMappingProfile(mappingProfile)
-        menuBarController?.setMappingProfile(mappingProfile)
     }
 }

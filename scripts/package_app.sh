@@ -8,15 +8,12 @@ EXECUTABLE=".build/${BUILD_CONFIG}/TouchTypeOverlay"
 APP_DIR="dist/${APP_NAME}.app"
 CONTENTS_DIR="${APP_DIR}/Contents"
 MACOS_DIR="${CONTENTS_DIR}/MacOS"
-RESOURCES_DIR="${CONTENTS_DIR}/Resources"
-ICON_FILE="AppIcon.png"
 
 swift build -c "${BUILD_CONFIG}"
 
 rm -rf "${APP_DIR}"
-mkdir -p "${MACOS_DIR}" "${RESOURCES_DIR}"
+mkdir -p "${MACOS_DIR}"
 cp "${EXECUTABLE}" "${MACOS_DIR}/TouchTypeOverlay"
-cp "assets/${ICON_FILE}" "${RESOURCES_DIR}/${ICON_FILE}"
 
 cat > "${CONTENTS_DIR}/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -33,8 +30,6 @@ cat > "${CONTENTS_DIR}/Info.plist" <<PLIST
   <string>6.0</string>
   <key>CFBundleName</key>
   <string>${APP_NAME}</string>
-  <key>CFBundleIconFile</key>
-  <string>${ICON_FILE}</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>

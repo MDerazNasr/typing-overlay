@@ -109,29 +109,6 @@ final class AppStateTests: XCTestCase {
             XCTAssertTrue(appState.isTypingActive)
         }
     }
-
-    func testSetMappingProfileUpdatesActiveAssignment() {
-        let appState = AppState()
-
-        appState.setActiveKey(KeyIdentity("D"))
-        XCTAssertEqual(appState.activeFinger, .leftMiddle)
-
-        appState.setMappingProfile(.arsenio)
-
-        XCTAssertEqual(appState.mappingProfile, .arsenio)
-        XCTAssertEqual(appState.activeKey, KeyIdentity("D"))
-        XCTAssertEqual(appState.activeFinger, .leftIndex)
-    }
-
-    func testStartingHandGuideReflectsMappingProfile() {
-        let appState = AppState()
-
-        XCTAssertEqual(appState.startingHandGuide, FingerMappingProfile.standard.startingHandGuide)
-
-        appState.setMappingProfile(.arsenio)
-
-        XCTAssertEqual(appState.startingHandGuide, FingerMappingProfile.arsenio.startingHandGuide)
-    }
 }
 
 @MainActor
