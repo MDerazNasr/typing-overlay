@@ -26,16 +26,23 @@ final class StaticKeyboardUITests: XCTestCase {
 
     func testEveryVisibleKeyHasFingerAssignment() {
         let layout = QwertyCompactLayout()
-        let mapping = StandardQwertyFingerMapping()
         let visibleKeys = layout.rows.flatMap(\.keys)
 
         XCTAssertFalse(visibleKeys.isEmpty)
 
-        for key in visibleKeys {
-            let assignment = mapping.assignment(for: key.identity)
+        for profile in FingerMappingProfile.allCases {
+            let mapping = profile.makeMapping()
 
-            XCTAssertEqual(assignment.key, key.identity)
-            XCTAssertNotEqual(assignment.finger, .unknown, "\(key.displayText) should have a visible MVP assignment")
+            for key in visibleKeys {
+                let assignment = mapping.assignment(for: key.identity)
+
+                XCTAssertEqual(assignment.key, key.identity)
+                XCTAssertNotEqual(
+                    assignment.finger,
+                    .unknown,
+                    "\(key.displayText) should have a visible assignment in \(profile.menuTitle)"
+                )
+            }
         }
     }
 

@@ -3,20 +3,17 @@ import SwiftUI
 struct OverlayRootView: View {
     @ObservedObject var appState: AppState
     let layout: any KeyboardLayoutProviding
-    let mapping: any FingerMappingProviding
     let theme: OverlayTheme
     let onKeySelected: ((KeyboardKey) -> Void)?
 
     init(
         appState: AppState,
         layout: any KeyboardLayoutProviding = QwertyCompactLayout(),
-        mapping: any FingerMappingProviding = StandardQwertyFingerMapping(),
         theme: OverlayTheme = .default,
         onKeySelected: ((KeyboardKey) -> Void)? = nil
     ) {
         self.appState = appState
         self.layout = layout
-        self.mapping = mapping
         self.theme = theme
         self.onKeySelected = onKeySelected
     }
@@ -30,12 +27,13 @@ struct OverlayRootView: View {
             FingerLabelView(
                 displayText: appState.lastDisplayText,
                 assignment: appState.activeAssignment,
+                startingHandGuide: appState.startingHandGuide,
                 theme: theme
             )
 
             KeyboardVisualizerView(
                 layout: layout,
-                mapping: mapping,
+                mapping: appState.currentFingerMapping,
                 theme: theme,
                 activeKey: appState.activeKey,
                 activeFinger: appState.activeFinger,

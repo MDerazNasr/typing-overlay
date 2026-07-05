@@ -3,17 +3,20 @@ import SwiftUI
 struct FingerLabelView: View {
     let displayText: String?
     let assignment: FingerAssignment?
+    let startingHandGuide: String?
     let theme: OverlayTheme
     let palette: FingerColorPalette
 
     init(
         displayText: String?,
         assignment: FingerAssignment?,
+        startingHandGuide: String? = nil,
         theme: OverlayTheme = .default,
         palette: FingerColorPalette = .standard
     ) {
         self.displayText = displayText
         self.assignment = assignment
+        self.startingHandGuide = startingHandGuide
         self.theme = theme
         self.palette = palette
     }
@@ -29,12 +32,12 @@ struct FingerLabelView: View {
                 RoundedRectangle(cornerRadius: theme.keyCornerRadius, style: .continuous)
                     .fill(labelColor)
             )
-            .opacity(assignment == nil ? 0 : 1)
+            .opacity(shouldShowLabel ? 1 : 0)
     }
 
     private var labelText: String {
         guard let displayText, let assignment else {
-            return " "
+            return startingHandGuide ?? " "
         }
 
         return "\(displayText) -> \(assignment.finger.displayName)"
@@ -42,10 +45,14 @@ struct FingerLabelView: View {
 
     private var labelColor: Color {
         guard let assignment else {
-            return .clear
+            return .white.opacity(0.12)
         }
 
         return palette.color(for: assignment.finger).opacity(0.95)
+    }
+
+    private var shouldShowLabel: Bool {
+        assignment != nil || startingHandGuide != nil
     }
 }
 

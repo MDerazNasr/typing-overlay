@@ -27,6 +27,7 @@ Run this checklist before tagging an MVP release.
 - Drag the overlay, stop typing, then type again and confirm it reappears in the dragged location.
 - Stop typing and confirm the overlay fades out after about four seconds.
 - Use each Position menu item and confirm the overlay moves.
+- Use each Typing Mode item and confirm the finger colors and top starting guide update.
 - Move between Spaces or full-screen apps and record any inconsistent behavior.
 
 ## Menu Lifecycle

@@ -9,22 +9,37 @@ final class AppState: ObservableObject {
     @Published var activeAssignment: FingerAssignment?
     @Published var lastDisplayText: String?
     @Published var permissionStatus: PermissionStatus = .unknown
+    @Published private(set) var mappingProfile: FingerMappingProfile
 
-    private let fingerMapping: any FingerMappingProviding
+    private var fingerMapping: any FingerMappingProviding
     private let inactivityTimer: InactivityTiming
     private lazy var typingActivityController = TypingActivityController(timer: inactivityTimer) { [weak self] in
         self?.clearActiveKeyFromInactivity()
     }
 
-    convenience init(fingerMapping: any FingerMappingProviding = StandardQwertyFingerMapping()) {
-        self.init(fingerMapping: fingerMapping, inactivityTimer: InactivityTimer())
+    var currentFingerMapping: any FingerMappingProviding {
+        fingerMapping
+    }
+
+    var startingHandGuide: String {
+        mappingProfile.startingHandGuide
+    }
+
+    convenience init(mappingProfile: FingerMappingProfile = .standard) {
+        self.init(
+            fingerMapping: mappingProfile.makeMapping(),
+            mappingProfile: mappingProfile,
+            inactivityTimer: InactivityTimer()
+        )
     }
 
     init(
         fingerMapping: any FingerMappingProviding,
+        mappingProfile: FingerMappingProfile = .standard,
         inactivityTimer: InactivityTiming
     ) {
         self.fingerMapping = fingerMapping
+        self.mappingProfile = mappingProfile
         self.inactivityTimer = inactivityTimer
     }
 
@@ -51,6 +66,15 @@ final class AppState: ObservableObject {
 
     func setPermissionStatus(_ permissionStatus: PermissionStatus) {
         self.permissionStatus = permissionStatus
+    }
+
+    func setMappingProfile(_ mappingProfile: FingerMappingProfile) {
+        self.mappingProfile = mappingProfile
+        fingerMapping = mappingProfile.makeMapping()
+
+        if let activeKey {
+            setActiveKey(activeKey, displayText: lastDisplayText)
+        }
     }
 
     private func clearActiveKeyFromInactivity() {
