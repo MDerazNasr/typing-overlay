@@ -6,6 +6,7 @@ struct KeyboardVisualizerView: View {
     let theme: OverlayTheme
     let activeKey: KeyIdentity?
     let activeFinger: Finger?
+    let activeAssignment: FingerAssignment?
     let onKeySelected: ((KeyboardKey) -> Void)?
 
     var body: some View {
@@ -17,6 +18,7 @@ struct KeyboardVisualizerView: View {
                     theme: theme,
                     activeKey: activeKey,
                     activeFinger: activeFinger,
+                    activeAssignment: activeAssignment,
                     onKeySelected: onKeySelected
                 )
             }
@@ -32,6 +34,7 @@ struct KeyboardVisualizerView_Previews: PreviewProvider {
             theme: .default,
             activeKey: KeyIdentity("K"),
             activeFinger: .rightMiddle,
+            activeAssignment: FingerAssignment(key: KeyIdentity("K"), finger: .rightMiddle),
             onKeySelected: nil
         )
         .padding()

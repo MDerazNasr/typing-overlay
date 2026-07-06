@@ -20,10 +20,6 @@ final class OverlayPanel: NSPanel {
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
     }
 
-    override func mouseDown(with event: NSEvent) {
-        performDrag(with: event)
-    }
-
     override var canBecomeKey: Bool {
         false
     }

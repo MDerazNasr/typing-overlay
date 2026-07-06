@@ -26,7 +26,11 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
         panel = OverlayPanel(contentRect: contentFrame)
         super.init()
         panel.delegate = self
-        panel.contentView = NSHostingView(rootView: OverlayRootView(appState: appState))
+        panel.contentView = NSHostingView(
+            rootView: OverlayRootView(appState: appState) { key in
+                appState.setActiveKey(key.identity, displayText: key.displayText)
+            }
+        )
     }
 
     func show() {

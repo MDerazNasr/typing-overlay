@@ -66,6 +66,40 @@ final class AppStateTests: XCTestCase {
         XCTAssertEqual(appState.permissionStatus, .denied)
     }
 
+    func testSetMappingProfileUpdatesActiveAssignment() {
+        let appState = AppState()
+
+        appState.setActiveKey(KeyIdentity("D"))
+        XCTAssertEqual(appState.activeFinger, .leftMiddle)
+
+        appState.setMappingProfile(.typistGeometry)
+
+        XCTAssertEqual(appState.mappingProfile, .typistGeometry)
+        XCTAssertEqual(appState.activeKey, KeyIdentity("D"))
+        XCTAssertEqual(appState.activeFinger, .leftIndex)
+    }
+
+    func testTypistGeometryAppliesContextualFingerOverride() {
+        let appState = AppState(mappingProfile: .typistGeometry)
+
+        appState.setActiveKey(KeyIdentity("N"))
+        XCTAssertEqual(appState.activeFinger, .rightIndex)
+
+        appState.setActiveKey(KeyIdentity("U"))
+        XCTAssertEqual(appState.activeFinger, .rightMiddle)
+        XCTAssertEqual(appState.activeAssignment, FingerAssignment(key: KeyIdentity("U"), finger: .rightMiddle))
+    }
+
+    func testClearingActiveKeyClearsContextualFingerOverride() {
+        let appState = AppState(mappingProfile: .typistGeometry)
+
+        appState.setActiveKey(KeyIdentity("N"))
+        appState.clearActiveKey()
+        appState.setActiveKey(KeyIdentity("U"))
+
+        XCTAssertEqual(appState.activeFinger, .rightIndex)
+    }
+
     func testActiveKeyClearsOnTimeout() {
         let timer = ManualInactivityTimer()
         let appState = AppState(fingerMapping: StandardQwertyFingerMapping(), inactivityTimer: timer)

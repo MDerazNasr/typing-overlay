@@ -10,12 +10,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        configureApplicationIcon()
         overlayWindowController = OverlayWindowController(appState: appState, position: overlayPosition)
         overlayWindowController?.show()
         appState.isOverlayEnabled = true
-
-        keyboardInputController = KeyboardInputController(appState: appState)
-        startKeyboardInput()
 
         menuBarController = MenuBarController()
         menuBarController?.setPosition(overlayPosition)
@@ -25,19 +23,37 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menuBarController?.onDisableOverlay = { [weak self] in
             self?.disableOverlay()
         }
+        menuBarController?.onShowTestOverlay = { [weak self] in
+            self?.showTestOverlay()
+        }
         menuBarController?.onShowPermissionHelp = {
             PermissionSettingsOpener().openPermissionSettings()
         }
         menuBarController?.onSetPosition = { [weak self] position in
             self?.setOverlayPosition(position)
         }
+        menuBarController?.onSetMappingProfile = { [weak self] profile in
+            self?.setMappingProfile(profile)
+        }
         menuBarController?.onQuit = {
             NSApp.terminate(nil)
         }
+
+        keyboardInputController = KeyboardInputController(appState: appState)
+        startKeyboardInput()
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         keyboardInputController?.stop()
+    }
+
+    private func configureApplicationIcon() {
+        guard let iconURL = Bundle.main.url(forResource: "AppIcon", withExtension: "png"),
+              let icon = NSImage(contentsOf: iconURL) else {
+            return
+        }
+
+        NSApp.applicationIconImage = icon
     }
 
     private func enableOverlay() {
@@ -61,11 +77,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         keyboardInputController?.start()
+        menuBarController?.setPermissionStatus(appState.permissionStatus)
+    }
+
+    private func showTestOverlay() {
+        appState.isOverlayEnabled = true
+        menuBarController?.setOverlayEnabled(true)
+        overlayWindowController?.show()
+        appState.setActiveKey(KeyIdentity("T"))
     }
 
     private func setOverlayPosition(_ position: OverlayPosition) {
         overlayPosition = position
         overlayWindowController?.setPosition(position)
         menuBarController?.setPosition(position)
+    }
+
+    private func setMappingProfile(_ profile: FingerMappingProfile) {
+        appState.setMappingProfile(profile)
+        menuBarController?.setMappingProfile(profile)
     }
 }

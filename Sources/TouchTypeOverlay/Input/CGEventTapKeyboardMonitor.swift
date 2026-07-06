@@ -6,11 +6,14 @@ final class CGEventTapKeyboardMonitor: KeyboardEventMonitoring {
 
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
+    private static var didRequestPermissions = false
 
     func start() -> Bool {
         guard eventTap == nil else {
             return true
         }
+
+        requestPermissionsIfNeeded()
 
         let eventMask = CGEventMask(
             (1 << CGEventType.keyDown.rawValue) |
@@ -57,6 +60,18 @@ final class CGEventTapKeyboardMonitor: KeyboardEventMonitoring {
     }
 
     private static let eventTapCallback: CGEventTapCallBack = { _, type, event, userInfo in
+        if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+            if let userInfo {
+                let monitor = Unmanaged<CGEventTapKeyboardMonitor>
+                    .fromOpaque(userInfo)
+                    .takeUnretainedValue()
+                if let eventTap = monitor.eventTap {
+                    CGEvent.tapEnable(tap: eventTap, enable: true)
+                }
+            }
+            return Unmanaged.passUnretained(event)
+        }
+
         guard (type == .keyDown || type == .flagsChanged), let userInfo else {
             return Unmanaged.passUnretained(event)
         }
@@ -68,5 +83,24 @@ final class CGEventTapKeyboardMonitor: KeyboardEventMonitoring {
         monitor.onKeyDown?(keyCode)
 
         return Unmanaged.passUnretained(event)
+    }
+
+    private func requestPermissionsIfNeeded() {
+        guard !Self.didRequestPermissions else {
+            return
+        }
+
+        Self.didRequestPermissions = true
+
+        if !AXIsProcessTrusted() {
+            let options = [
+                kAXTrustedCheckOptionPrompt.takeRetainedValue() as String: true
+            ] as CFDictionary
+            _ = AXIsProcessTrustedWithOptions(options)
+        }
+
+        if !CGPreflightListenEventAccess() {
+            _ = CGRequestListenEventAccess()
+        }
     }
 }

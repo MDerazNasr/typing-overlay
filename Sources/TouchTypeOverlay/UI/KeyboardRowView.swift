@@ -6,6 +6,7 @@ struct KeyboardRowView: View {
     let theme: OverlayTheme
     let activeKey: KeyIdentity?
     let activeFinger: Finger?
+    let activeAssignment: FingerAssignment?
     let onKeySelected: ((KeyboardKey) -> Void)?
 
     var body: some View {
@@ -35,7 +36,8 @@ struct KeyboardRowView: View {
 
     @ViewBuilder
     private func keycap(for key: KeyboardKey, width: CGFloat, height: CGFloat) -> some View {
-        let assignment = mapping.assignment(for: key.identity)
+        let mappedAssignment = mapping.assignment(for: key.identity)
+        let assignment = activeKey == key.identity ? activeAssignment ?? mappedAssignment : mappedAssignment
 
         KeycapView(
             key: key,
@@ -113,6 +115,7 @@ struct KeyboardRowView_Previews: PreviewProvider {
             theme: .default,
             activeKey: KeyIdentity("T"),
             activeFinger: .leftIndex,
+            activeAssignment: FingerAssignment(key: KeyIdentity("T"), finger: .leftIndex),
             onKeySelected: nil
         )
         .padding()
