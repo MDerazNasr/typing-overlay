@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import SwiftUI
 
 @MainActor
@@ -9,6 +10,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
     private var position: OverlayPosition
     private var customOrigin: CGPoint?
     private var isApplyingFrame = false
+    private var cancellables: Set<AnyCancellable> = []
 
     init(
         appState: AppState,
@@ -31,6 +33,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
                 appState.setActiveKey(key.identity, displayText: key.displayText)
             }
         )
+        bindMouseEventHandling(to: appState)
     }
 
     func show() {
@@ -63,6 +66,19 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
         self.position = position
         customOrigin = nil
         reposition()
+    }
+
+    private func bindMouseEventHandling(to appState: AppState) {
+        appState.$isTypingActive
+            .combineLatest(appState.$permissionStatus)
+            .map { isTypingActive, permissionStatus in
+                isTypingActive || permissionStatus == .denied
+            }
+            .removeDuplicates()
+            .sink { [weak self] shouldAcceptMouseEvents in
+                self?.panel.ignoresMouseEvents = !shouldAcceptMouseEvents
+            }
+            .store(in: &cancellables)
     }
 
     nonisolated func windowDidMove(_ notification: Notification) {
