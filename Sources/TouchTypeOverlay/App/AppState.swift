@@ -12,6 +12,7 @@ final class AppState: ObservableObject {
     @Published private(set) var mappingProfile: FingerMappingProfile
 
     private var fingerMapping: any FingerMappingProviding
+    private var heldModifierKeys: Set<KeyIdentity>
     private var previousKey: KeyIdentity?
     private let inactivityTimer: InactivityTiming
     private lazy var typingActivityController = TypingActivityController(timer: inactivityTimer) { [weak self] in
@@ -19,7 +20,11 @@ final class AppState: ObservableObject {
     }
 
     var currentFingerMapping: any FingerMappingProviding {
-        fingerMapping
+        if mappingProfile == .threeFinger, !heldModifierKeys.isEmpty {
+            return ThreeFingerChordFingerMapping(heldModifierKeys: heldModifierKeys)
+        }
+
+        return fingerMapping
     }
 
     convenience init(mappingProfile: FingerMappingProfile = .standard) {
@@ -37,12 +42,19 @@ final class AppState: ObservableObject {
     ) {
         self.fingerMapping = fingerMapping
         self.mappingProfile = mappingProfile
+        self.heldModifierKeys = []
         self.previousKey = nil
         self.inactivityTimer = inactivityTimer
     }
 
     func setActiveKey(_ key: KeyIdentity, displayText: String? = nil) {
-        let assignment = fingerMapping.assignment(for: key, previousKey: previousKey)
+        if updateHeldModifiers(for: key) {
+            updateActiveModifierKey(key, displayText: displayText)
+            return
+        }
+
+        let activeMapping = currentFingerMapping
+        let assignment = activeMapping.assignment(for: key, previousKey: previousKey)
 
         activeKey = key
         activeFinger = assignment.finger == .unknown ? nil : assignment.finger
@@ -76,12 +88,46 @@ final class AppState: ObservableObject {
         }
     }
 
+    private func updateHeldModifiers(for key: KeyIdentity) -> Bool {
+        guard mappingProfile == .threeFinger else {
+            return false
+        }
+
+        guard KeyboardModifier(key: key) != nil else {
+            return false
+        }
+
+        if heldModifierKeys.contains(key) {
+            heldModifierKeys.remove(key)
+        } else {
+            heldModifierKeys.insert(key)
+        }
+
+        return true
+    }
+
+    private func updateActiveModifierKey(_ key: KeyIdentity, displayText: String?) {
+        guard !heldModifierKeys.isEmpty else {
+            clearActiveKeyFromInactivity()
+            return
+        }
+
+        let assignment = currentFingerMapping.assignment(for: key, previousKey: previousKey)
+        activeKey = key
+        activeFinger = assignment.finger == .unknown ? nil : assignment.finger
+        activeAssignment = assignment.finger == .unknown ? nil : assignment
+        lastDisplayText = displayText ?? key.value
+        isTypingActive = assignment.finger != .unknown
+        previousKey = nil
+    }
+
     private func clearActiveKeyFromInactivity() {
         activeKey = nil
         activeFinger = nil
         activeAssignment = nil
         lastDisplayText = nil
         isTypingActive = false
+        heldModifierKeys = []
         previousKey = nil
     }
 }

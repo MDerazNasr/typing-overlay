@@ -1,6 +1,7 @@
 enum FingerMappingProfile: CaseIterable, Equatable {
     case standard
     case typistGeometry
+    case threeFinger
 
     var menuTitle: String {
         switch self {
@@ -8,6 +9,8 @@ enum FingerMappingProfile: CaseIterable, Equatable {
             return "Standard QWERTY"
         case .typistGeometry:
             return "Typist Geometry"
+        case .threeFinger:
+            return "Three-Finger"
         }
     }
 
@@ -17,6 +20,8 @@ enum FingerMappingProfile: CaseIterable, Equatable {
             return "Start: A S D F / J K L ;, thumbs on Space"
         case .typistGeometry:
             return "Start: A S E R / N I O, right thumb Space; after N use middle for U"
+        case .threeFinger:
+            return "Start: left S D F, right J K L, thumbs Space/Cmd/Opt"
         }
     }
 
@@ -26,6 +31,8 @@ enum FingerMappingProfile: CaseIterable, Equatable {
             return StandardQwertyFingerMapping()
         case .typistGeometry:
             return TypistGeometryFingerMapping()
+        case .threeFinger:
+            return ThreeFingerFingerMapping()
         }
     }
 }

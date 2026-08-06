@@ -100,6 +100,18 @@ final class AppStateTests: XCTestCase {
         XCTAssertEqual(appState.activeFinger, .rightIndex)
     }
 
+    func testThreeFingerModifierChordTemporarilyChangesMapping() {
+        let appState = AppState(mappingProfile: .threeFinger)
+
+        XCTAssertEqual(appState.currentFingerMapping.assignment(for: KeyIdentity("C")).finger, .leftMiddle)
+
+        appState.setActiveKey(KeyIdentity("LeftCommand"))
+        XCTAssertEqual(appState.currentFingerMapping.assignment(for: KeyIdentity("C")).finger, .leftIndex)
+
+        appState.setActiveKey(KeyIdentity("LeftCommand"))
+        XCTAssertEqual(appState.currentFingerMapping.assignment(for: KeyIdentity("C")).finger, .leftMiddle)
+    }
+
     func testActiveKeyClearsOnTimeout() {
         let timer = ManualInactivityTimer()
         let appState = AppState(fingerMapping: StandardQwertyFingerMapping(), inactivityTimer: timer)
