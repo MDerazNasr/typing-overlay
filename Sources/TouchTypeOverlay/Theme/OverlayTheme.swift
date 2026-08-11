@@ -4,6 +4,7 @@ struct OverlayTheme {
     static let `default` = OverlayTheme()
 
     let keyFontName = "JetBrains Mono"
+    let overlayBaseSize = CGSize(width: 340, height: 124)
     let overlayWidth: CGFloat = 318
     let overlayPadding: CGFloat = 4
     let keyHeight: CGFloat = 15

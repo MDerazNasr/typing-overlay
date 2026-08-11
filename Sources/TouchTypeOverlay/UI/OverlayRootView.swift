@@ -19,6 +19,15 @@ struct OverlayRootView: View {
     }
 
     var body: some View {
+        GeometryReader { proxy in
+            content
+                .frame(width: theme.overlayBaseSize.width, height: theme.overlayBaseSize.height)
+                .scaleEffect(scale(for: proxy.size))
+                .frame(width: proxy.size.width, height: proxy.size.height)
+        }
+    }
+
+    private var content: some View {
         VStack(spacing: theme.rowSpacing + 6) {
             if appState.permissionStatus == .denied {
                 PermissionWarningView()
@@ -52,6 +61,10 @@ struct OverlayRootView: View {
             value: shouldShowOverlay
         )
         .padding()
+    }
+
+    private func scale(for size: CGSize) -> CGFloat {
+        min(size.width / theme.overlayBaseSize.width, size.height / theme.overlayBaseSize.height)
     }
 
     private var shouldShowOverlay: Bool {

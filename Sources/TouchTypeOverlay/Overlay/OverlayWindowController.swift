@@ -6,7 +6,7 @@ import SwiftUI
 final class OverlayWindowController: NSObject, NSWindowDelegate {
     private let panel: OverlayPanel
     private let positioning: OverlayPositioning
-    private let windowSize: CGSize
+    private var windowSize: CGSize
     private var position: OverlayPosition
     private var customOrigin: CGPoint?
     private var isApplyingFrame = false
@@ -87,6 +87,17 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
                 return
             }
 
+            self.customOrigin = self.panel.frame.origin
+        }
+    }
+
+    nonisolated func windowDidResize(_ notification: Notification) {
+        Task { @MainActor in
+            guard !self.isApplyingFrame else {
+                return
+            }
+
+            self.windowSize = self.panel.frame.size
             self.customOrigin = self.panel.frame.origin
         }
     }
